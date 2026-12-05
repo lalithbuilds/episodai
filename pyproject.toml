@@ -27,12 +27,6 @@ keywords = [
 ]
 dependencies = [
     "mcp>=1.0.0",
-    "pyzmq>=25.0.0",
-    "fastembed>=0.4.0",
-    "sqlite-vec>=0.1.1",
-    "numpy>=1.24.0",
-    "onnxruntime>=1.15.0",
-    "tokenizers>=0.19.0",
     "pysqlite3-binary>=0.5.2; sys_platform == 'linux'",
 ]
 
@@ -59,6 +53,9 @@ local = [
     "onnxruntime>=1.15.0",
     "tokenizers>=0.19.0",
 ]
+v4 = [
+    "pyzmq>=25.0.0",
+]
 dev = [
     "pytest>=8.0.0",
     "build>=1.0.0",
@@ -66,16 +63,17 @@ dev = [
 ]
 
 [project.scripts]
-episodai = "engram.cli:main"
-episoda = "engram.cli:main"
-episoda-mcp = "engram.server:main"
-episoda-alpha-mcp = "engram.server:main"
-engram = "engram.cli:main"
-engram-mcp = "engram.server:main"
-engram-alpha-mcp = "engram.server:main"
+episodai = "episodai.cli:main"
+episodai-mcp = "episodai.server:main"
+episoda = "episodai.cli:main"
+episoda-mcp = "episodai.server:main"
+episoda-alpha-mcp = "episodai.server:main"
+engram = "episodai.cli:main"
+engram-mcp = "episodai.server:main"
+engram-alpha-mcp = "episodai.server:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/engram"]
+packages = ["src/episodai", "src/engram"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

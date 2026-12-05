@@ -8,13 +8,13 @@ import tempfile
 from pathlib import Path
 
 
-from engram.core import init_db, get_db, _INITIALIZED_PATHS
-from engram.ingest import (
+from episodai.core import init_db, get_db, _INITIALIZED_PATHS
+from episodai.ingest import (
     chunk_markdown,
     extract_metadata_and_links,
     ingest_obsidian_vault,
 )
-from engram.server import query_graph, search_memory
+from episodai.server import query_graph, search_memory
 
 
 def test_chunk_markdown():

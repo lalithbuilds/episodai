@@ -9,11 +9,11 @@ from pathlib import Path
 
 import pytest
 
-from engram.cli import cmd_import
-from engram.core import close_thread_connections, get_db, init_db, sqlite3
-from engram.http_bridge import start_http_gateway
-from engram.ingest import ingest_single_obsidian_file
-from engram.server import (
+from episodai.cli import cmd_import
+from episodai.core import close_thread_connections, get_db, init_db, sqlite3
+from episodai.http_bridge import start_http_gateway
+from episodai.ingest import ingest_single_obsidian_file
+from episodai.server import (
     _retention_multiplier,
     auto_context,
     extract_and_save_memory,
@@ -138,7 +138,7 @@ def test_import_rewrites_edges_onto_new_node_ids(tmp_path):
     save_memory("portable fact", project="kept_proj", importance=6)
     extract_and_save_memory("Widget [[Socket]] holds state", project="kept_proj")
     export_path = tmp_path / "export.json"
-    from engram.cli import cmd_export
+    from episodai.cli import cmd_export
 
     cmd_export(str(export_path), project="kept_proj")
     original = json.loads(export_path.read_text(encoding="utf-8"))
@@ -146,7 +146,7 @@ def test_import_rewrites_edges_onto_new_node_ids(tmp_path):
 
     fresh = tmp_path / "fresh.sqlite"
     os.environ["ENGRAM_DB_PATH"] = str(fresh)
-    from engram.core import _INITIALIZED_PATHS
+    from episodai.core import _INITIALIZED_PATHS
 
     _INITIALIZED_PATHS.clear()
     close_thread_connections()

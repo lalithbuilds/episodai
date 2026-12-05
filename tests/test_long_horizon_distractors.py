@@ -9,8 +9,8 @@ import pytest
 from pathlib import Path
 
 
-from engram.core import init_db, _INITIALIZED_PATHS
-from engram.server import save_memory, search_memory
+from episodai.core import init_db, _INITIALIZED_PATHS
+from episodai.server import save_memory, search_memory
 
 
 def test_long_horizon_distractor_immunity():

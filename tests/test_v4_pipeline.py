@@ -1,5 +1,8 @@
-from engram.v4_core import V4MemoryManager, SHM_NAME, SHM_SIZE
-from engram.v4_server import V4ZeroMQServer
+import pytest
+pytest.importorskip("zmq")
+
+from episodai.v4_core import V4MemoryManager, SHM_NAME, SHM_SIZE
+from episodai.v4_server import V4ZeroMQServer
 from multiprocessing import shared_memory
 import threading
 

@@ -9,8 +9,8 @@ import time
 from pathlib import Path
 
 
-from engram.core import init_db, get_db, check_storage_liveness, optimize_and_checkpoint, _INITIALIZED_PATHS
-from engram.server import (
+from episodai.core import init_db, get_db, check_storage_liveness, optimize_and_checkpoint, _INITIALIZED_PATHS
+from episodai.server import (
     save_memory,
     search_memory,
     save_graph_relation,
@@ -22,7 +22,7 @@ from engram.server import (
     checkpoint_db,
     get_stats,
 )
-from engram.amx import get_acceleration_tier
+from episodai.amx import get_acceleration_tier
 
 
 def test_database_initialization():

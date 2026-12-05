@@ -8,7 +8,7 @@ import sys
 import math
 import random
 import pytest
-from engram.amx import (
+from episodai.amx import (
     pack_vector,
     unpack_vector,
     generate_dense_embedding,
@@ -47,7 +47,7 @@ def test_simulated_tier3_pure_stdlib_fallback(monkeypatch):
     Force-disable C-BLAS and NumPy to simulate running on a minimal Linux / Windows / Termux
     environment with ONLY standard Python 3.10+ installed.
     """
-    import engram.amx as amx_module
+    import episodai.amx as amx_module
     
     # Mock out C-BLAS and NumPy
     monkeypatch.setattr(amx_module, "_cblas_sdot", None)

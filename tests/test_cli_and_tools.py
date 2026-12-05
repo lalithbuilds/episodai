@@ -9,8 +9,8 @@ import pytest
 from pathlib import Path
 
 
-from engram.core import init_db, _INITIALIZED_PATHS
-from engram.server import (
+from episodai.core import init_db, _INITIALIZED_PATHS
+from episodai.server import (
     save_memory,
     search_memory,
     auto_context,
@@ -18,7 +18,7 @@ from engram.server import (
     delete_memory,
     list_memories,
 )
-from engram.cli import cmd_export, cmd_import
+from episodai.cli import cmd_export, cmd_import
 
 
 def test_auto_context_xml_formatting():

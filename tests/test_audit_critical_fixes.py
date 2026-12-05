@@ -14,15 +14,15 @@ import pytest
 from pathlib import Path
 
 
-from engram.core import init_db, get_db, _INITIALIZED_PATHS
-from engram.server import (
+from episodai.core import init_db, get_db, _INITIALIZED_PATHS
+from episodai.server import (
     save_memory,
     search_memory,
     delete_memory,
     save_graph_relation,
     query_graph,
 )
-from engram.ingest import ingest_single_obsidian_file, delete_obsidian_file_nodes
+from episodai.ingest import ingest_single_obsidian_file, delete_obsidian_file_nodes
 
 
 def test_fts5_multi_word_search():

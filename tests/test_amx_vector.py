@@ -4,7 +4,7 @@ Tests for Engram AMX Hardware Vector Engine
 
 import pytest
 import math
-from engram.amx import (
+from episodai.amx import (
     is_amx_hardware_available,
     pack_vector,
     unpack_vector,

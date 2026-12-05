@@ -10,8 +10,8 @@ import os
 import pytest
 
 
-from engram.core import init_db, get_db, _INITIALIZED_PATHS
-from engram.server import save_memory, search_memory, extract_and_save_memory, query_graph
+from episodai.core import init_db, get_db, _INITIALIZED_PATHS
+from episodai.server import save_memory, search_memory, extract_and_save_memory, query_graph
 
 
 def test_sqlite_vec_virtual_table_sync():

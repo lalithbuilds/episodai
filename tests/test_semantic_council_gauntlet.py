@@ -13,9 +13,9 @@ from typing import Dict, List, Any
 
 # Ensure isolated test database
 
-from engram.core import init_db, get_db, _INITIALIZED_PATHS
-from engram.server import save_memory, search_memory
-from engram.amx import (
+from episodai.core import init_db, get_db, _INITIALIZED_PATHS
+from episodai.server import save_memory, search_memory
+from episodai.amx import (
     generate_dense_embedding,
     amx_cosine_similarity,
     get_acceleration_tier,
