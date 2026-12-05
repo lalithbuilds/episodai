@@ -13,8 +13,10 @@ class V4ZeroMQServer:
         if sys.platform != "win32":
             ipc_path = "/tmp/engram_v4.ipc"
             if os.path.exists(ipc_path):
-                try: os.remove(ipc_path)
-                except: pass
+                try:
+                    os.remove(ipc_path)
+                except OSError:
+                    pass
         self.pull_socket.bind(ZMQ_ENDPOINT)
         
     def start_producer(self, agent_id: int, payloads: list, vectors: list = None):

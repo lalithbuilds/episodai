@@ -1,26 +1,30 @@
 # Contributing to EpisodAI
 
-EpisodAI is the public MCP memory engine at [lalithbuilds/episodai](https://github.com/lalithbuilds/episodai). Its Python import package remains `engram` for compatibility.
+Thank you for contributing to EpisodAI!
 
-## Local setup
-
-Python 3.10 or newer is required. Clone the canonical repository, create a virtual environment, and install the development dependencies:
+## Setup & Verification
 
 ```bash
 git clone https://github.com/lalithbuilds/episodai.git
 cd episodai
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e '.[dev]'
-python -m pytest -q
+# Test minimal core tier (hash embedding fallback):
+pip install -e ".[dev]"
+python3 -m pytest -q
+
+# Test full semantic tier:
+pip install -e ".[all,v4,dev]"
+python3 -m pytest -q
+ruff check src/episodai tests/
 ```
 
-On Windows, activate with `.venv\Scripts\activate`. Hardware-specific tests can skip when the required accelerator is unavailable. CI covers Python 3.10–3.12 on Ubuntu, macOS, and Windows; check the current workflow for the exact matrix.
+## Rules for Contributors
 
-## Changes and evidence
+- Use the canonical `episodai` package namespace (`src/episodai/`), not the deprecated `engram` shim.
+- Keep both the minimal core tier (`mcp` + SQLite) and full `[all]` tier passing in CI.
+- Include a regression test for every bug fix or feature.
 
-- Keep code changes focused, add tests for new behavior, and run `python -m pytest -q` before opening a pull request.
-- Describe user-visible behavior and include a reproducible command for bug fixes.
-- For performance claims, state the hardware, dataset, command, and measurements. Do not generalize a result from one machine to every platform.
-- Use EpisodAI as the product name. Preserve `engram` import paths and documented legacy command aliases unless a migration is intentionally proposed.
-- Never commit credentials, private notes, `.env` files, or generated databases. Report security issues using [SECURITY.md](SECURITY.md).
+## Good First Issues
+
+1. Remove the `engram` compatibility shim (`src/engram/`) in the next major release after the deprecation window.
+2. Add a dedicated CLI subcommand `episodai version` printing package and SQLite/sqlite-vec versions.
+3. Add a unit test verifying `v4` optional extra isolation when `pyzmq` is absent.
