@@ -12,7 +12,7 @@ def isolated_db_path(monkeypatch, tmp_path):
     monkeypatch.setenv("ENGRAM_DB_PATH", str(db_file))
     
     try:
-        from engram.core import _INITIALIZED_PATHS, init_db
+        from episodai.core import _INITIALIZED_PATHS, init_db
         _INITIALIZED_PATHS.clear()
         init_db()
     except ImportError:

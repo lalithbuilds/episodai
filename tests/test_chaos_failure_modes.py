@@ -15,15 +15,15 @@ import pytest
 from pathlib import Path
 
 
-from engram.core import init_db, get_db, optimize_and_checkpoint, check_storage_liveness
-from engram.amx import (
+from episodai.core import init_db, get_db, optimize_and_checkpoint, check_storage_liveness
+from episodai.amx import (
     amx_cosine_similarity,
     amx_batch_cosine_similarity,
     pack_vector,
     unpack_vector,
     generate_dense_embedding,
 )
-from engram.server import (
+from episodai.server import (
     save_memory,
     search_memory,
     save_graph_relation,
@@ -219,5 +219,5 @@ def test_database_permission_error_graceful_handling(monkeypatch):
                 p.unlink()
         except Exception:
             pass
-        from engram.core import _INITIALIZED_PATHS
+        from episodai.core import _INITIALIZED_PATHS
         _INITIALIZED_PATHS.discard(str(p.resolve()))

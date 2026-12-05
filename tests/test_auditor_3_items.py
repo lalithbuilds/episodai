@@ -11,8 +11,8 @@ import os
 import pytest
 
 
-from engram.core import init_db, get_db, _INITIALIZED_PATHS, DB_PATH
-from engram.server import (
+from episodai.core import init_db, get_db, _INITIALIZED_PATHS, DB_PATH
+from episodai.server import (
     save_memory,
     search_memory,
     get_stats,
@@ -20,7 +20,7 @@ from engram.server import (
     query_graph,
     save_graph_relation,
 )
-from engram.amx import get_embedding_model
+from episodai.amx import get_embedding_model
 
 
 def test_initialized_paths_fast_path():

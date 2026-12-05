@@ -13,9 +13,9 @@ import pytest
 from pathlib import Path
 
 
-from engram.core import init_db
-from engram.http_bridge import start_http_gateway, get_openapi_schema
-from engram.server import save_memory
+from episodai.core import init_db
+from episodai.http_bridge import start_http_gateway, get_openapi_schema
+from episodai.server import save_memory
 
 TEST_PORT = 9187
 BASE_URL = f"http://127.0.0.1:{TEST_PORT}"
@@ -29,12 +29,11 @@ def run_test_server():
     )
     server_thread.start()
     # Poll until server is ready
-    import requests
     for _ in range(30):
         try:
-            requests.get(BASE_URL + "/health", timeout=0.1)
-            break
-        except requests.exceptions.RequestException:
+            with urllib.request.urlopen(BASE_URL + "/health", timeout=0.1):
+                break
+        except Exception:
             time.sleep(0.1)
     yield
 
@@ -116,11 +115,15 @@ def test_http_extract_and_graph_endpoints():
         assert "uses" in graph_resp["graph"] or "references" in graph_resp["graph"]
 
 def test_http_cors_headers():
-    # Verify browser extensions from chatgpt.com or claude.ai can call local gateway
-    req = urllib.request.Request(f"{BASE_URL}/search?q=test", method="OPTIONS")
+    # Verify loopback Origin is echoed without wildcard '*'
+    req = urllib.request.Request(
+        f"{BASE_URL}/search?q=test",
+        headers={"Origin": "http://localhost:3000"},
+        method="OPTIONS",
+    )
     with urllib.request.urlopen(req) as resp:
         assert resp.status == 200
-        assert resp.headers.get("Access-Control-Allow-Origin") == "*"
+        assert resp.headers.get("Access-Control-Allow-Origin") == "http://localhost:3000"
         assert "GET" in resp.headers.get("Access-Control-Allow-Methods")
 
 def test_concurrent_web_agent_requests():

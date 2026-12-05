@@ -10,9 +10,9 @@ import pytest
 from pathlib import Path
 
 
-from engram.core import init_db, _INITIALIZED_PATHS
-from engram.server import save_memory, search_memory, save_graph_relation, query_graph
-from engram.amx import amx_batch_cosine_similarity
+from episodai.core import init_db, _INITIALIZED_PATHS
+from episodai.server import save_memory, search_memory, save_graph_relation, query_graph
+from episodai.amx import amx_batch_cosine_similarity
 
 
 def test_vector_throughput_budget():
