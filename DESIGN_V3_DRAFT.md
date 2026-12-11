@@ -1,4 +1,6 @@
-# Engram Alpha V3: Immortal Architecture Draft
+# Engram Alpha V3: Immortal Architecture Draft (Historical)
+
+> **Historical note (2026-12-11):** This V3 blueprint shipped in v2.1.0 — sqlite-vec, fastembed, and the `[local]` extra are all in CHANGELOG.md. Retained for design history.
 
 Based on the Model Council execution (August 2026), here is the finalized blueprint for the V3 iteration of Engram Alpha.
 

@@ -14,7 +14,7 @@ Briefly describe the changes introduced by this pull request and the problem it 
 
 - [ ] All unit and gauntlet tests pass (`pytest`)
 - [ ] Cross-platform compatibility verified (Linux / macOS / Windows)
-- [ ] Zero regression on 1.21ms latency benchmark
+- [ ] Zero regression on `benchmark/benchmark_scale.py` p50 at N=1k/10k/50k (BENCHMARKS.md)
 
 ## Checklist
 

@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 🪶 Engram Standard (Pure Python Stdlib Edition)
-    url: https://github.com/lalithbuilds/engram-mcp
-    about: Looking for 100% zero-dependency, pure Python standard library memory with no pip installs? Check out Engram Standard.
+  - name: 🪶 Episoda Core MCP (Pure Python Stdlib Edition)
+    url: https://github.com/lalithbuilds/episoda-core-mcp
+    about: Looking for 100% zero-dependency, pure Python standard library memory with no pip installs? Check out Episoda Core MCP.
   - name: 💬 GitHub Discussions
-    url: https://github.com/lalithbuilds/engram-alpha-mcp/discussions
+    url: https://github.com/lalithbuilds/episodai/discussions
     about: Discuss cognitive graph memory, benchmark methodologies, and agent swarms.

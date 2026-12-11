@@ -5,8 +5,16 @@
     <link>https://lalithbuilds.github.io/episodai/</link>
     <description>Official release feed, technical specifications, and setup documentation for Episodai, a local-first AI memory MCP server.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 03 Sep 2026 10:45:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 10:00:00 GMT</lastBuildDate>
     <atom:link href="https://lalithbuilds.github.io/episodai/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>Episodai v2.1.1: Corrected Benchmarks, DB Path, and Packaging Fixes</title>
+      <link>https://lalithbuilds.github.io/episodai/</link>
+      <guid>https://lalithbuilds.github.io/episodai/#v2.1.1</guid>
+      <pubDate>Tue, 08 Sep 2026 10:00:00 GMT</pubDate>
+      <description>Patch release: corrected the benchmark reproduce command, the LongMemEval latency, and the database path (engram_v3.db); populated the [all] extra; removed empty v4 stubs.</description>
+    </item>
     
     <item>
       <title>Episodai v2.1.0: Sovereign Hardware-Accelerated Memory Engine Released</title>

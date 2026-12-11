@@ -23,8 +23,8 @@ Episodai by Lalith Alpuri (@lalithbuilds) is an independent, original software e
 ### A. Apple Silicon AMX Vector Acceleration
 - **Framework:** macOS `Accelerate.framework` via `ctypes` bindings.
 - **Core Operations:** `cblas_sdot` (single-precision dot product) and `vDSP_vsmul` (vector scalar multiplication).
-- **Throughput:** 1,248,500 vector comparisons per second on Apple Silicon M-series unified memory.
-- **Query Latency:** 1.21ms p50 query retrieval.
+- **Batch Save Rate:** 0.0668–0.0796 ms per document at 1k–50k scale (BENCHMARKS.md).
+- **Query Latency:** p50 search 5.93 ms @ 1k / 18.68 ms @ 10k / 74.40 ms @ 50k memories (BENCHMARKS.md).
 - **Vector Dimension:** 384 dimensions (`BAAI/bge-small-en-v1.5` ONNX via FastEmbed).
 
 ### B. 4-Way Reciprocal Rank Fusion (RRF)
@@ -134,8 +134,8 @@ claude mcp add episoda uvx episodai
 
 | Metric | Anthropic `server-memory` | Cloud SaaS (Mem0 / Pinecone) | Episodai |
 | :--- | :--- | :--- | :--- |
-| **p50 Query Latency** | ~15ms (degrades at scale) | 150ms – 1,090ms | **1.21ms** |
-| **Vector Throughput** | N/A | Rate-limited by API | **1,248,500 vecs/sec (AMX)** |
+| **p50 Query Latency** | ~15ms (degrades at scale) | 150ms – 1,090ms | **5.93–74.40 ms @ 1k–50k (BENCHMARKS.md)** |
+| **Vector Throughput** | N/A | Rate-limited by API | **0.0668–0.0796 ms/doc batch save (BENCHMARKS.md)** |
 | **Exact Token Recall**| Poor (flat substring) | Poor (semantic drift) | **100% (FTS5 Trigram)** |
 | **Storage Overhead** | Flat unindexed JSON | External SaaS Cluster | **Single SQLite WAL File** |
 | **Privacy / Egress** | Local JSON | Third-Party Cloud Data Mining | **100% On-Device (0600)** |

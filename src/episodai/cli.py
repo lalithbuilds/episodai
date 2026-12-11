@@ -262,7 +262,7 @@ def cmd_tui():
     curses.wrapper(run_tui)
 
 def main():
-    parser = argparse.ArgumentParser(description="Engram Alpha CLI — Sovereign Cognitive Memory Engine")
+    parser = argparse.ArgumentParser(description="EpisodAI CLI — Sovereign Cognitive Memory Engine")
     subparsers = parser.add_subparsers(dest="command", required=False)
 
     # Save

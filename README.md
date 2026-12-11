@@ -1,12 +1,20 @@
 # EpisodAI
 
 [![CI](https://github.com/lalithbuilds/episodai/actions/workflows/ci.yml/badge.svg)](https://github.com/lalithbuilds/episodai/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
-[![MCP SDK](https://img.shields.io/badge/MCP-Official%20Python%20SDK-blueviolet.svg)](src/episodai/server.py)
 [![PyPI](https://img.shields.io/pypi/v/episodai)](https://pypi.org/project/episodai/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![MCP SDK](https://img.shields.io/badge/MCP-Official%20Python%20SDK-blueviolet.svg)](src/episodai/server.py)
+[![GitHub Stars](https://img.shields.io/github/stars/lalithbuilds/episodai)](https://github.com/lalithbuilds/episodai/stargazers)
+[![Maintained: Dec 2026](https://img.shields.io/badge/maintained-Dec_2026-blue.svg)](https://github.com/lalithbuilds/episodai/commits)
 [![TensorBlock: listed](https://img.shields.io/badge/TensorBlock-listed-6C47FF.svg)](https://tensorblock.co/mcp/servers/github-lalithbuilds-episoda-alpha-mcp-f0c9d880)
 [![Glama: listed](https://img.shields.io/badge/Glama-listed-0EA5A5.svg)](https://glama.ai/mcp/servers/lalithbuilds/episodai)
+
+## ⚡ Headline
+
+> **Built on the official MCP Python SDK** — 15 tools over a single local SQLite file, fusing 3 retrievers (`sqlite-vec` ANN + FTS5 + knowledge graph) with min-max normalized RRF ([src/episodai/server.py](src/episodai/server.py))  
+> **100% recall@5 at 1k, 10k, and 50k memories** — p50 search 5.93 / 18.68 / 74.40 ms, batch save 0.0668–0.0796 ms/doc, seed=42 reproducible ([BENCHMARKS.md](BENCHMARKS.md))  
+> **LongMemEval alpha: accuracy 1.0 (10/10), recall@5 1.0** ([longmemeval_results_alpha.json](longmemeval_results_alpha.json))
 
 **Official MCP Python SDK · MIT · zero API keys · zero telemetry · CI-verified · maintained 2026-12**
 
@@ -17,9 +25,31 @@ pip install episodai
 uvx episodai-mcp
 ```
 
+![EpisodAI demo](assets/demo.gif)
+
 **EpisodAI is an offline-capable local MCP memory server built on the official MCP Python SDK with 15 tools, `sqlite-vec` ANN + FTS5 + graph memory with min-max normalized RRF fusion, Obsidian ingest, and a test-verified HTTP bridge—keeping all data in local SQLite with zero telemetry.**
 
 Built and maintained by [Lalith Alpuri](https://github.com/lalithbuilds) ([profile](https://lalithbuilds.github.io/about.html)). Looking for a zero-dependency pure-stdlib edition? See [Episoda Core MCP](https://github.com/lalithbuilds/episoda-core-mcp).
+
+---
+
+## 📑 Contents
+
+- [⚡ Headline](#-headline)
+- [📑 Contents](#-contents)
+- [Why EpisodAI](#why-episodai)
+- [✅ What you get](#-what-you-get)
+- [Verified Benchmarks](#verified-benchmarks)
+- [🏗 Architecture](#-architecture)
+- [Connect Your Client](#connect-your-client)
+- [Quickstart (Verified)](#quickstart-verified)
+- [Tools & HTTP API Reference](#tools--http-api-reference)
+- [🆕 What's new in 2.1.1](#-whats-new-in-211)
+- [Honest Limitations](#honest-limitations)
+- [Package Name Collision & Rename Strategy](#package-name-collision--rename-strategy)
+- [Competitive Comparison (Stars as of 2026-12-11)](#competitive-comparison-stars-as-of-2026-12-11)
+- [Roadmap & Benchmarks](#roadmap--benchmarks)
+- [License](#license)
 
 ---
 
@@ -28,6 +58,22 @@ Built and maintained by [Lalith Alpuri](https://github.com/lalithbuilds) ([profi
 1. **Offline-capable & API-key-free**: Core tier (`pip install -e .`) runs with only `mcp` + SQLite using deterministic hash fallback embeddings; full tier (`pip install -e ".[all]"`) adds local `fastembed` ONNX embeddings and `sqlite-vec` ANN with zero cloud API keys.
 2. **Test-verified**: Tested across both minimal core-tier and full `[all,v4]` environments in CI (see [CI workflow](.github/workflows/ci.yml) and [BENCHMARKS.md](BENCHMARKS.md)).
 3. **Local-first privacy**: Stores vectors, FTS5 indexes, and bi-temporal graph edges in a single local SQLite WAL database (`~/.engram/engram_v3.db` or `ENGRAM_DB_PATH`) with zero telemetry.
+
+---
+
+## ✅ What you get
+
+| Feature | Detail |
+| --- | --- |
+| **15 MCP tools** | `save_memory`, `search_memory`, `extract_and_save_memory`, `save_graph_relation`, `query_graph`, `deduplicate_memories`, `visualize_graph`, `consolidate_reflections`, `ingest_obsidian`, `checkpoint_db`, `auto_context`, `edit_memory`, `delete_memory`, `list_memories`, `get_stats` ([src/episodai/server.py](src/episodai/server.py)) |
+| **Hybrid retrieval** | 3 retrievers — `sqlite-vec` ANN + FTS5 keyword + knowledge-graph CTEs — fused via min-max normalized RRF, with ACT-R power-law decay ([src/episodai/server.py](src/episodai/server.py)) |
+| **Scale benchmarks** | p50 search 5.93 / 18.68 / 74.40 ms at 1k / 10k / 50k memories, 100% recall@5 at every scale, batch save 0.0668–0.0796 ms/doc, `seed=42` reproducible ([BENCHMARKS.md](BENCHMARKS.md)) |
+| **LongMemEval alpha** | accuracy 1.0 (10/10 correct), recall@5 1.0, 11.71 s total run ([longmemeval_results_alpha.json](longmemeval_results_alpha.json)) |
+| **Local-first storage** | One SQLite WAL file: `~/.engram/engram_v3.db` (override with `ENGRAM_DB_PATH`) — zero telemetry ([src/episodai/core.py](src/episodai/core.py)) |
+| **HTTP bridge** | 8 endpoints — `/dashboard`, `/health`, `/openapi.json`, `/search`, `/graph`, `/stats`, `/save`, `/extract` — with loopback Origin/Host allowlist and mandatory `ENGRAM_API_KEY` for non-loopback binds ([src/episodai/http_bridge.py](src/episodai/http_bridge.py)) |
+| **Obsidian ingest** | `[[wikilink]]` + `#tag` parsing, 150-word overlap chunking, live vault watcher ([src/episodai/ingest.py](src/episodai/ingest.py)) |
+| **CI-verified tests** | 79 tests across 16 test files, run in two tiers (core, then `[all,v4]`) on ubuntu + macOS × Python 3.11/3.12 ([.github/workflows/ci.yml](.github/workflows/ci.yml)) |
+| **Offline core tier** | Runs with only `mcp` + SQLite using deterministic hash fallback embeddings — no API keys, no cloud ([pyproject.toml](pyproject.toml)) |
 
 ---
 
@@ -42,6 +88,42 @@ Every number below is taken verbatim from checked-in result files — [BENCHMARK
 | 50,000 | 3,980.8 ms | 0.0796 ms | 74.40 ms | 100% |
 
 **LongMemEval alpha (2026-09-01, 10 questions, all answerable)**: accuracy **1.0** (10/10 correct), recall@5 **1.0**, 11.71 s total — raw per-question results in [longmemeval_results_alpha.json](longmemeval_results_alpha.json).
+
+---
+
+## 🏗 Architecture
+
+```text
+                ┌─────────────────────────────────────────────┐
+                │            MCP clients (stdio)              │
+                │   Claude Code · Cursor · any MCP client     │
+                └──────────────────┬──────────────────────────┘
+                                   │ JSON-RPC (FastMCP, server.py)
+      ┌────────────────────────────▼─────────────────────────────┐
+      │                episodai server — 15 tools                │
+      │  save/search · extract · graph · dedupe · consolidate    │
+      │  ingest_obsidian · checkpoint · auto_context · CRUD      │
+      └───────┬───────────────────┬──────────────────┬──────────┘
+              │                   │                  │
+   ┌──────────▼─────────┐ ┌──────▼─────────┐ ┌──────▼──────────────────┐
+   │ amx.py             │ │ core.py        │ │ ingest.py               │
+   │ embeddings:        │ │ SQLite WAL     │ │ Obsidian vaults:        │
+   │ fastembed ONNX →   │ │ ~/.engram/     │ │ [[wikilinks]] + #tags → │
+   │ BLAS/Accelerate →  │ │ engram_v3.db   │ │ chunks → vectors        │
+   │ hash fallback      │ │ FTS5 + vec0 ANN│ └─────────────────────────┘
+   │ (3-tier, 384d)     │ │ bi-temporal    │
+   └────────────────────┘ │ graph + CTEs   │   ┌─────────────────────────┐
+                          └──────▲─────────┘   │ v4_core/v4_server/      │
+                                 │             │ v4_structs  (optional   │
+   ┌─────────────────────────────┴────────┐    │ episodai[v4]: pyzmq +   │
+   │ http_bridge.py — REST for web agents │    │ POSIX SHM, experimental)│
+   │ /search /graph /stats /save /extract │    └─────────────────────────┘
+   │ /health /openapi.json /dashboard     │
+   │ (loopback + ENGRAM_API_KEY gate)     │
+   └──────────────────────────────────────┘
+```
+
+*Module map of the installed package — every box is a file under `src/episodai/`. The optional `episodai[v4]` SHM/ZMQ subsystem is experimental.*
 
 ---
 
@@ -104,6 +186,18 @@ episodai serve --port 8000
 
 ---
 
+## 🆕 What's new in 2.1.1
+
+- Corrected the benchmark reproduce command (`engram-alpha-mcp.git` → `episodai.git` — the old URL 404'd)
+- Corrected the LongMemEval latency in BENCHMARKS.md (`0.176s` → `11.71s`, matching the committed results JSON)
+- Corrected the database path in the README architecture diagram (`engram.sqlite` → `engram_v3.db`)
+- Populated the `[all]` optional dependency in `pyproject.toml` (previously empty)
+- Removed empty v4 stub files (`v4_amx.py`, `v4_search.py`, `v4_telemetry.py`) that shipped as 27–35 byte placeholders
+
+Full history in [CHANGELOG.md](CHANGELOG.md).
+
+---
+
 ## Honest Limitations
 
 - **~304MB full install footprint**: The `[all]` extra (`fastembed`, `onnxruntime`, `sqlite-vec`, `numpy`) brings install size to ~304MB. Use the core tier or [Episoda Core MCP](https://github.com/lalithbuilds/episoda-core-mcp) if you want minimal footprint.
@@ -137,3 +231,11 @@ Because `engram` collides with the 8.4k-star Go project [`Gentleman-Programming/
 ## License
 
 MIT — See [LICENSE](LICENSE).
+
+---
+
+Built and maintained by [Lalith Alpuri](https://github.com/lalithbuilds) · [Profile](https://lalithbuilds.github.io/about.html)
+
+**The stack:** [EpisodAI](https://github.com/lalithbuilds/episodai) (flagship MCP memory server — this repo) · [Episoda Core MCP](https://github.com/lalithbuilds/episoda-core-mcp) (zero-dependency, pure-stdlib edition)
+
+If this saves you time, a star ⭐ helps others find it.

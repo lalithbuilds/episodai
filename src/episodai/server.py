@@ -1,5 +1,5 @@
 """
-Engram Alpha MCP Server (Production-Grade Architecture)
+EpisodAI MCP Server (Production-Grade Architecture)
 Features:
 - Multi-Tenant Namespaces (project, agent, session).
 - 4-Way Reciprocal Rank Fusion (RRF): Dense AMX + Trigram FTS5 + 2-Hop Graph + ACT-R Decay.
@@ -67,7 +67,7 @@ def _get_package_version() -> str:
             return importlib.metadata.version(dist_name)
         except importlib.metadata.PackageNotFoundError:
             continue
-    return "2.1.0"
+    return "2.1.1"
 
 
 __version__ = _get_package_version()

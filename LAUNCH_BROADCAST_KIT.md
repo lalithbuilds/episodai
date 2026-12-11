@@ -8,7 +8,7 @@ Repos:
 ---
 
 ## 1. 📢 Hacker News ("Show HN") Pitch
-**Title:** Show HN: Episodai – 1.25M vecs/sec local memory MCP for Claude & Cursor (AMX, zero cloud)
+**Title:** Show HN: Episodai – local-first memory MCP for Claude & Cursor (100% recall@5, zero cloud)
 **Link / Text:**
 Hey HN,
 
@@ -20,7 +20,7 @@ Existing agent memory tools either:
 
 Episodai is an open-source Model Context Protocol (MCP) server running 100% locally with zero cloud egress:
 
-- **Episodaii:** Leverages Apple Silicon AMX (Accelerate.framework `cblas_sdot`) to scan 1,248,500 vecs/sec at 1.21ms p50 latency. Fuses dense vectors + FTS5 trigrams + knowledge graph CTEs + ACT-R cognitive decay (4-Way RRF). Syncs natively with Obsidian vaults.
+- **EpisodAI:** Leverages Apple Silicon AMX (Accelerate.framework `cblas_sdot`) with p50 search of 5.93 ms @ 1k memories and 100% recall@5 at 1k/10k/50k (BENCHMARKS.md). Fuses dense vectors + FTS5 trigrams + knowledge graph CTEs + ACT-R cognitive decay (4-Way RRF). Syncs natively with Obsidian vaults.
 - **Episodai Core:** Strictly 0 dependencies. Pure Python 3 standard library with Ebbinghaus exponential auto-decay and SQLite WAL.
 
 Run it in Claude Desktop or Cursor instantly:
@@ -49,8 +49,8 @@ Tired of Claude & Cursor forgetting your architecture decisions between sessions
 
 Introducing **Episodai MCP**: Sovereign, hardware-accelerated local memory for AI coding agents.
 
-⚡ 1,248,500 vecs/sec (Apple Silicon AMX)
-⏱️ 1.21ms p50 latency
+⚡ 100% recall@5 at 1k–50k memories (BENCHMARKS.md)
+⏱️ 5.93 ms p50 search @ 1k memories (BENCHMARKS.md)
 🔒 100% zero cloud egress
 💎 Zero-config `uvx episodai`
 
@@ -76,7 +76,7 @@ Star ⭐ and try it in Cursor today!
 
 ## 3. 🔴 Reddit Pitch (r/LocalLLaMA, r/ClaudeAI, r/Cursor)
 
-**Title:** [Release] Episodai: Sub-2ms local memory MCP server for Claude Desktop & Cursor (Apple Silicon AMX, zero cloud egress)
+**Title:** [Release] Episodai: Local-first memory MCP server for Claude Desktop & Cursor (Apple Silicon AMX, zero cloud egress)
 
 **Body:**
 Hey everyone,
@@ -85,7 +85,7 @@ Whenever I started a new session in Cursor or Claude Code, it would re-read tens
 
 I built **Episodai**, an open-source MCP memory substrate designed for speed and sovereignty:
 - **Zero Cloud Leakage:** All state resides in a local SQLite WAL file on your machine.
-- **Apple Silicon Hardware Acceleration:** Direct macOS Accelerate bindings (AMX) scanning 1.25M vectors/sec at 1.21ms p50.
+- **Apple Silicon Hardware Acceleration:** Direct macOS Accelerate bindings (AMX) with p50 search of 5.93 ms @ 1k memories and 100% recall@5 at 1k–50k (BENCHMARKS.md).
 - **4-Way RRF Hybrid Search:** Combines dense vectors, trigram FTS5 lexical matching, recursive knowledge graph walks, and ACT-R cognitive power-law decay so stale context gracefully fades away.
 - **Obsidian Sync:** Turns local Markdown files and `[[wikilinks]]` into a live queryable graph for your LLM.
 

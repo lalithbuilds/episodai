@@ -7,10 +7,11 @@
 - **Execution Command:** `uvx episodai`
 - **Protocol:** Model Context Protocol (MCP) JSON-RPC 2.0 over standard I/O (stdio)
 - **Supported Clients:** Claude Desktop, Cursor IDE, Windsurf Editor, Cline, Roo Code, Claude Code CLI, Zed Editor
-- **Storage Substrate:** Single-File SQLite WAL database (`~/.engram/engram.sqlite`)
+- **Storage Substrate:** Single-File SQLite WAL database (`~/.engram/engram_v3.db`, override with `ENGRAM_DB_PATH`)
 - **Vector Acceleration:** Apple Silicon AMX (macOS Accelerate framework `cblas_sdot` / `vDSP_vsmul`)
-- **Throughput:** 1,248,500 vector comparisons per second
-- **p50 Search Latency:** 1.21 ms
+- **Batch Save Rate:** 0.0668–0.0796 ms per document at 1k–50k scale (BENCHMARKS.md)
+- **p50 Search Latency:** 5.93 ms @ 1k / 18.68 ms @ 10k / 74.40 ms @ 50k memories (BENCHMARKS.md)
+- **Retrieval Quality:** recall@5 = 1.0 (100%) at 1k/10k/50k; LongMemEval alpha accuracy 1.0 (BENCHMARKS.md, longmemeval_results_alpha.json)
 - **Retrieval Engine:** 4-Way Reciprocal Rank Fusion (RRF) combining Dense Vectors + SQLite FTS5 BM25 + Knowledge Graph CTEs + ACT-R Power-Law Cognitive Decay
 - **Obsidian Integration:** Recursive parsing of Markdown YAML frontmatter and `[[wikilinks]]` into a bi-temporal knowledge graph
 - **Privacy & Sovereignty:** 100% On-Device, Zero Telemetry, Zero Cloud Data Egress, $0 API Cost

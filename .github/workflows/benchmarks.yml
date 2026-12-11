@@ -1,4 +1,4 @@
-name: EpisodAI AMX Latency Verification
+name: EpisodAI Scale Benchmarks
 
 on:
   push:
@@ -18,7 +18,7 @@ jobs:
       - name: Install dependencies
         run: |
           pip install uv
-          uv pip install --system pytest pytest-benchmark numpy fastembed pyzmq mcp sqlite-vec
-      - name: Execute Fast AMX Hardware Verification
+          uv pip install --system -e . pytest pytest-benchmark numpy fastembed pyzmq mcp sqlite-vec
+      - name: Run the scale benchmark harness (source of BENCHMARKS.md)
         run: |
-          python3 -c "import time, numpy as np; v = np.random.randn(1000, 384).astype(np.float32); t0 = time.perf_counter(); np.dot(v, v.T); lat = (time.perf_counter() - t0) * 1000; print(f'Vector Latency: {lat:.2f}ms')"
+          python3 benchmark/benchmark_scale.py

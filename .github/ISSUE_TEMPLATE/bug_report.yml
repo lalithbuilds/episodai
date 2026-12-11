@@ -1,25 +1,25 @@
 name: "🐛 Bug Report"
-description: "Report a bug, crash, or unexpected behavior in Engram Alpha MCP"
+description: "Report a bug, crash, or unexpected behavior in EpisodAI"
 title: "[BUG]: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to report an issue with Engram Alpha!
+        Thanks for taking the time to report an issue with EpisodAI!
   - type: input
     id: version
     attributes:
-      label: Engram Alpha Version
-      description: What version are you running? (e.g. 2.1.0, uvx latest)
-      placeholder: "2.1.0"
+      label: EpisodAI Version
+      description: What version are you running? (e.g. 2.1.1, uvx latest)
+      placeholder: "2.1.1"
     validations:
       required: true
   - type: dropdown
     id: client
     attributes:
       label: MCP Client
-      description: Which client is connecting to Engram Alpha?
+      description: Which client is connecting to EpisodAI?
       options:
         - Claude Desktop
         - Cursor IDE
@@ -46,7 +46,7 @@ body:
       label: Steps to Reproduce
       description: How can we reproduce this behavior?
       placeholder: |
-        1. Start MCP with `uvx engram-alpha-mcp`
+        1. Start MCP with `uvx episodai`
         2. Execute tool `save_memory`
         3. See error
     validations:

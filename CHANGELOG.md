@@ -5,6 +5,16 @@ All notable changes to Episodai will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] - 2026-12-11
+
+### Changed
+- Documentation refresh: replaced the unanchored “1.21 ms p50” / “1,248,500 vecs/sec” claims with the verified numbers from BENCHMARKS.md across llms.txt, the translated READMEs, the docs site, and LAUNCH_BROADCAST_KIT.md
+- README upgraded with a verified headline block, table of contents, feature table, architecture diagram, and 2.1.1 highlights
+
+### Added
+- `local` extra alias in pyproject.toml
+- PyPI Trusted Publishing workflow (release.yml)
+
 ## [v2.1.1] - 2026-09-08
 
 ### Fixed

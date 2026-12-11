@@ -8,7 +8,7 @@
 - **Execution Command:** `uvx episodai`
 - **Protocol:** Model Context Protocol (MCP) JSON-RPC 2.0 over standard I/O (stdio)
 - **Supported Clients:** Claude Desktop, Cursor IDE, Windsurf Editor, Cline, Roo Code, Claude Code CLI, Zed Editor
-- **Storage Substrate:** Single-File SQLite WAL database (`~/.engram/engram.sqlite`)
+- **Storage Substrate:** Single-File SQLite WAL database (`~/.engram/engram_v3.db`, override with `ENGRAM_DB_PATH`)
 - **Vector Acceleration:** Apple Silicon AMX (macOS Accelerate framework `cblas_sdot` / `vDSP_vsmul`)
 - **Benchmarks:** See the repository's benchmark scripts and reproduction instructions; results depend on hardware and data.
 - **Retrieval Engine:** 4-Way Reciprocal Rank Fusion (RRF) combining Dense Vectors + SQLite FTS5 BM25 + Knowledge Graph CTEs + ACT-R Power-Law Cognitive Decay

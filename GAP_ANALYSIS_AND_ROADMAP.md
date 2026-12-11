@@ -1,6 +1,8 @@
-# 🔬 Engram Alpha: Forensic Reality Check & Architecture Roadmap
+# 🔬 EpisodAI: Forensic Reality Check & Architecture Roadmap (Historical)
 
-This document outlines the critical reality check findings, identified architectural trade-offs, and the V3.1+ technical roadmap for **Engram Alpha MCP** (`lalithbuilds/engram-alpha-mcp`).
+This document outlines the critical reality check findings, identified architectural trade-offs, and the V3.1+ technical roadmap for **EpisodAI** (`lalithbuilds/episodai`).
+
+> **Status (2026-12-11):** All five gaps identified below were resolved in v2.1.0/v2.1.1 (see CHANGELOG.md). Retained as a historical retrospective.
 
 ---
 

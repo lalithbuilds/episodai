@@ -1,7 +1,7 @@
 import ast
 import json
 
-with open('src/engram/server.py', 'r') as f:
+with open('src/episodai/server.py', 'r') as f:
     tree = ast.parse(f.read())
 
 tools = []

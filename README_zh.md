@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=cylinder&color=gradient&customColorList=1,2&height=180&section=header&text=Episoda%20Alpha%20MCP&fontSize=75&fontAlignY=45&animation=scaleIn&fontColor=ffffff&desc=Apple%20Silicon%20AMX%20硬件加速%20%7C%20零云端依赖%20%7C%20AI%20智能体持久记忆引擎&descAlignY=65&descAlign=62" width="100%"/>
+  <img src="https://capsule-render.vercel.app/api?type=cylinder&color=gradient&customColorList=1,2&height=180&section=header&text=EpisodAI%20MCP&fontSize=75&fontAlignY=45&animation=scaleIn&fontColor=ffffff&desc=Apple%20Silicon%20AMX%20硬件加速%20%7C%20零云端依赖%20%7C%20AI%20智能体持久记忆引擎&descAlignY=65&descAlign=62" width="100%"/>
 
   <br>
 
@@ -25,13 +25,13 @@
 3. **沉重的容器负担：** 强制捆绑 Docker、PostgreSQL、pgvector 等笨重依赖，占用大量系统资源。
 
 **Episodai 打破了这一僵局：**
-* 🍎 **Apple Silicon AMX 硬件加速：** 深度绑定 macOS `Accelerate.framework` 底层向量计算 (`cblas_sdot` / `vDSP`)，在 M 系列芯片上实现高达 **1,248,500 向量/秒** 的矩阵点积吞吐，p50 检索延迟仅 **1.21 毫秒**。
+* 🍎 **Apple Silicon AMX 硬件加速：** 深度绑定 macOS `Accelerate.framework` 底层向量计算 (`cblas_sdot` / `vDSP`)，p50 检索延迟 5.93 毫秒 @ 1k / 18.68 毫秒 @ 10k / 74.40 毫秒 @ 50k，Recall@5 100%（BENCHMARKS.md）。
 * 🔒 **100% 零云端依赖 (Zero Cloud Egress)：** 代码与记忆数据物理级保存在本地单文件 SQLite WAL 数据库中，杜绝任何外部数据传输。
 * 🧠 **4 路倒数排名融合 (4-Way RRF) 混合检索：**
   * 密集向量余弦相似度 (Dense Vectors)
   * Trigram 分词 FTS5 倒排索引检索 (BM25 Lexical)
   * 基于递归 CTE 的知识图谱关系漫游 (Knowledge Graph)
-  * 艾宾浩斯与 ACT-R 幂律认知遗忘曲线 (Cognitive Decay)，自动淡化过时陈旧上下文。
+  * ACT-R 幂律认知衰减 (Cognitive Decay)，自动淡化过时陈旧上下文。
 * 📝 **原生 Obsidian 双向同步：** 自动递归解析本地 Markdown 笔记的 YAML Frontmatter 与 `[[双链]]`，即刻将个人知识库转变为 AI 可调用的时序知识图谱。
 
 ---
@@ -90,8 +90,8 @@ claude mcp add episoda uvx episodai
 
 | 评测指标 | 方案 A: Episodai (本地 AMX) | 方案 B: 本地 Docker (Python+Chroma) | 方案 C: 云端 SaaS (Mem0/Zep) |
 | :--- | :---: | :---: | :---: |
-| **向量吞吐性能** | **1,248,500 向量/秒** | ~48,000 向量/秒 | 受网络与 API 限流限制 |
-| **端到端检索延迟 (p50)** | **1.21 毫秒** | 45.00 毫秒 | 280.00 毫秒 |
+| **批量保存速率** | **0.0668–0.0796 毫秒/条**（BENCHMARKS.md） | 未公布 | 未公布 |
+| **端到端检索延迟 (p50)** | **5.93 / 18.68 / 74.40 毫秒 @ 1k/10k/50k**（BENCHMARKS.md） | 未公布 | 未公布 |
 | **外部网络传输 (Egress)**| **0 字节 (物理级本地安全)** | 0 字节 | 全量代码与会话上传 |
 | **月度 API 账单成本** | **$0.00 (永久开源免费)** | $0.00 | $19 – $249 / 月 |
 | **长文本精准召回率** | **100.0% (LongMemEval 10/10)** | 85.0% | 90.0% |
