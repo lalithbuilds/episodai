@@ -8,6 +8,15 @@
 [![TensorBlock: listed](https://img.shields.io/badge/TensorBlock-listed-6C47FF.svg)](https://tensorblock.co/mcp/servers/github-lalithbuilds-episoda-alpha-mcp-f0c9d880)
 [![Glama: listed](https://img.shields.io/badge/Glama-listed-0EA5A5.svg)](https://glama.ai/mcp/servers/lalithbuilds/episodai)
 
+**Official MCP Python SDK · MIT · zero API keys · zero telemetry · CI-verified · maintained 2026-12**
+
+**30-second start** — no clone needed:
+
+```bash
+pip install episodai
+uvx episodai-mcp
+```
+
 **EpisodAI is an offline-capable local MCP memory server built on the official MCP Python SDK with 15 tools, `sqlite-vec` ANN + FTS5 + graph memory with min-max normalized RRF fusion, Obsidian ingest, and a test-verified HTTP bridge—keeping all data in local SQLite with zero telemetry.**
 
 Built and maintained by [Lalith Alpuri](https://github.com/lalithbuilds) ([profile](https://lalithbuilds.github.io/about.html)). Looking for a zero-dependency pure-stdlib edition? See [Episoda Core MCP](https://github.com/lalithbuilds/episoda-core-mcp).
@@ -19,6 +28,43 @@ Built and maintained by [Lalith Alpuri](https://github.com/lalithbuilds) ([profi
 1. **Offline-capable & API-key-free**: Core tier (`pip install -e .`) runs with only `mcp` + SQLite using deterministic hash fallback embeddings; full tier (`pip install -e ".[all]"`) adds local `fastembed` ONNX embeddings and `sqlite-vec` ANN with zero cloud API keys.
 2. **Test-verified**: Tested across both minimal core-tier and full `[all,v4]` environments in CI (see [CI workflow](.github/workflows/ci.yml) and [BENCHMARKS.md](BENCHMARKS.md)).
 3. **Local-first privacy**: Stores vectors, FTS5 indexes, and bi-temporal graph edges in a single local SQLite WAL database (`~/.engram/engram_v3.db` or `ENGRAM_DB_PATH`) with zero telemetry.
+
+---
+
+## Verified Benchmarks
+
+Every number below is taken verbatim from checked-in result files — [BENCHMARKS.md](BENCHMARKS.md) (scale runs: arm64 Darwin, full `[all]` tier, local `BAAI/bge-small-en-v1.5` ONNX embeddings, `seed=42`, 20 queries per scale) and [longmemeval_results_alpha.json](longmemeval_results_alpha.json) (LongMemEval alpha run, 2026-09-01).
+
+| Scale (N) | Batch Save Total | Save / Doc | Search Latency (p50) | Recall@5 (Keyword Baseline) |
+| ---: | ---: | ---: | ---: | ---: |
+| 1,000 | 66.8 ms | 0.0668 ms | 5.93 ms | 100% |
+| 10,000 | 736.6 ms | 0.0737 ms | 18.68 ms | 100% |
+| 50,000 | 3,980.8 ms | 0.0796 ms | 74.40 ms | 100% |
+
+**LongMemEval alpha (2026-09-01, 10 questions, all answerable)**: accuracy **1.0** (10/10 correct), recall@5 **1.0**, 11.71 s total — raw per-question results in [longmemeval_results_alpha.json](longmemeval_results_alpha.json).
+
+---
+
+## Connect Your Client
+
+**Claude Code:**
+
+```bash
+claude mcp add episodai -- uvx episodai-mcp
+```
+
+**Cursor / Codex / ChatGPT / any MCP client** — point your `mcpServers` config at the same server:
+
+```json
+{
+  "mcpServers": {
+    "episodai": {
+      "command": "uvx",
+      "args": ["episodai-mcp"]
+    }
+  }
+}
+```
 
 ---
 
@@ -40,20 +86,7 @@ pip install -e ".[all,dev]"
 python3 -m pytest -q
 ```
 
-### 2. Connect to an MCP Client
-
-```json
-{
-  "mcpServers": {
-    "episodai": {
-      "command": "uvx",
-      "args": ["episodai"]
-    }
-  }
-}
-```
-
-Or check CLI help:
+### 2. Try the CLI
 
 ```bash
 episodai-mcp --help
@@ -85,9 +118,9 @@ Because `engram` collides with the 8.4k-star Go project [`Gentleman-Programming/
 
 ---
 
-## Competitive Comparison (Stars as of 2026-12-05)
+## Competitive Comparison (Stars as of 2026-12-11)
 
-| Feature | **EpisodAI** | `doobidoo/mcp-memory-service` (2,186 ★, closest rival) | `mem0` (70,075 ★) | `cognee` (33,842 ★) | `letta` (25,652 ★) |
+| Feature | **EpisodAI** (1 ★) | `doobidoo/mcp-memory-service` (2,204 ★, closest rival) | `mem0` (70,336 ★) | `cognee` (33,947 ★) | `letta` (25,711 ★) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Stack** | Python + Official MCP SDK + `sqlite-vec` + FTS5 + Graph | Python + `sqlite-vec` + Graph + MCP | Cloud SaaS / heavy stack | Python + LLM/graph pipelines | Agent runtime + DB |
 | **Offline / No API Keys** | **Yes** (core hash fallback / local ONNX) | Local ML models | Cloud-first / API keys | Requires LLM/embedding keys | Requires LLM API keys |
