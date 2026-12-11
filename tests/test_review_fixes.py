@@ -28,8 +28,8 @@ def test_package_version_matches_release():
     import engram
     from importlib.metadata import version
 
-    assert engram.__version__ == "2.1.0"
-    assert version("episodai") == "2.1.0"
+    assert engram.__version__ == "2.1.1"
+    assert version("episodai") == "2.1.1"
 
 
 def test_local_extra_matches_documented_install():
