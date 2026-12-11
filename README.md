@@ -4,6 +4,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
 [![MCP SDK](https://img.shields.io/badge/MCP-Official%20Python%20SDK-blueviolet.svg)](src/episodai/server.py)
+[![PyPI](https://img.shields.io/pypi/v/episodai)](https://pypi.org/project/episodai/)
+[![TensorBlock: listed](https://img.shields.io/badge/TensorBlock-listed-6C47FF.svg)](https://tensorblock.co/mcp/servers/github-lalithbuilds-episoda-alpha-mcp-f0c9d880)
+[![Glama: listed](https://img.shields.io/badge/Glama-listed-0EA5A5.svg)](https://glama.ai/mcp/servers/lalithbuilds/episodai)
 
 **EpisodAI is an offline-capable local MCP memory server built on the official MCP Python SDK with 15 tools, `sqlite-vec` ANN + FTS5 + graph memory with min-max normalized RRF fusion, Obsidian ingest, and a test-verified HTTP bridge—keeping all data in local SQLite with zero telemetry.**
 
@@ -20,6 +23,8 @@ Built and maintained by [Lalith Alpuri](https://github.com/lalithbuilds) ([profi
 ---
 
 ## Quickstart (Verified)
+
+Also on PyPI — no clone needed: `pip install episodai` (run the MCP server with `uvx episodai-mcp`).
 
 ### 1. Install and run tests
 
