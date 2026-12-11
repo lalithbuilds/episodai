@@ -3,7 +3,7 @@
   "name": "episodai",
   "title": "EpisodAI",
   "description": "Local AI agent memory MCP server with SQLite persistence, hybrid retrieval, graph memory, and Obsidian workflows.",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "iconUrl": "https://raw.githubusercontent.com/lalithbuilds/episodai/master/assets/social-card.png",
   "categories": ["memory", "database", "knowledge-graph", "developer-tools"],
   "tags": ["amx", "sqlite-vec", "claude-code", "cursor", "rag", "episoda", "episoda-alpha", "episoda-alpha-mcp", "episodai"],
@@ -21,7 +21,7 @@
     {
       "registry": "pypi",
       "name": "episodai",
-      "version": "2.1.0"
+      "version": "2.1.1"
     }
   ],
   "transport": {
