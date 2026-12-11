@@ -29,7 +29,7 @@ uvx episodai-mcp
 
 **EpisodAI is an offline-capable local MCP memory server built on the official MCP Python SDK with 15 tools, `sqlite-vec` ANN + FTS5 + graph memory with min-max normalized RRF fusion, Obsidian ingest, and a test-verified HTTP bridge—keeping all data in local SQLite with zero telemetry.**
 
-Built and maintained by [Lalith Alpuri](https://github.com/lalithbuilds) ([profile](https://lalithbuilds.github.io/about.html)). Looking for a zero-dependency pure-stdlib edition? See [Episoda Core MCP](https://github.com/lalithbuilds/episoda-core-mcp).
+Built and maintained by [Lalith Alpuri](https://github.com/lalithbuilds) ([profile](https://lalithbuilds.github.io/about.html)). Looking for a zero-dependency pure-stdlib edition? See [Episoda Core MCP](https://github.com/lalithbuilds/episoda-core-mcp). Independently benchmarked by [membench-mcp](https://github.com/lalithbuilds/membench-mcp) — recall@5 1.0, junk_hit_rate 0.0, search p50 9.58 ms on the neutral leaderboard ([live](https://lalithbuilds.github.io/membench-mcp/leaderboard.html)).
 
 ---
 
