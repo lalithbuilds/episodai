@@ -1,32 +1,31 @@
 {
-  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/registry/main/schema/server.json",
-  "name": "episodai",
-  "title": "EpisodAI",
-  "description": "Local AI agent memory MCP server with SQLite persistence, hybrid retrieval, graph memory, and Obsidian workflows.",
-  "version": "2.1.1",
-  "iconUrl": "https://raw.githubusercontent.com/lalithbuilds/episodai/master/assets/social-card.png",
-  "categories": ["memory", "database", "knowledge-graph", "developer-tools"],
-  "tags": ["amx", "sqlite-vec", "claude-code", "cursor", "rag", "episoda", "episoda-alpha", "episoda-alpha-mcp", "episodai"],
-  "license": "MIT",
-  "author": {
-    "name": "Lalith Alpuri",
-    "url": "https://github.com/lalithbuilds"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/lalithbuilds/episodai.git"
-  },
-  "homepage": "https://lalithbuilds.github.io/episodai/",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.lalithbuilds/episodai",
+  "description": "Local-first hybrid memory MCP server: RRF fusion, ACT-R decay, read-time supersession. Zero cloud.",
+  "version": "2.2.1",
   "packages": [
     {
-      "registry": "pypi",
-      "name": "episodai",
-      "version": "2.1.1"
+      "registryType": "pypi",
+      "identifier": "episodai",
+      "version": "2.2.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "description": "Optional absolute path for the SQLite WAL store (defaults to ~/.engram/engram_v3.db)",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false,
+          "name": "ENGRAM_DB_PATH"
+        }
+      ]
     }
   ],
-  "transport": {
-    "type": "stdio",
-    "command": "uvx",
-    "args": ["episodai"]
-  }
+  "repository": {
+    "url": "https://github.com/lalithbuilds/episodai",
+    "source": "github"
+  },
+  "websiteUrl": "https://lalithbuilds.github.io/episodai/",
+  "license": "MIT"
 }
