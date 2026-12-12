@@ -265,3 +265,7 @@ Built and maintained by [Lalith Alpuri](https://github.com/lalithbuilds) · [Pro
 **The stack:** [EpisodAI](https://github.com/lalithbuilds/episodai) (flagship MCP memory server — this repo) · [Episoda Core MCP](https://github.com/lalithbuilds/episoda-core-mcp) (zero-dependency, pure-stdlib edition)
 
 If this saves you time, a star ⭐ helps others find it.
+
+---
+
+MCP registry name: `mcp-name: io.github.lalithbuilds/episodai`
