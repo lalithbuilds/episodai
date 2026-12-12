@@ -593,16 +593,32 @@ def search_memory(
 
             weighted_score = rrf_score * decay_multiplier * importance_weight
 
-            # Primary ranking signal = exact distinctive-token overlap. The hash
-            # dense channel and clamped-trigram lexical channel carry ~1e-3 noise
-            # that must never override a real token match; equal-overlap ties
-            # resolve to the established (older) fact, then to the weighted RRF.
-            # Instruction-shaped stored text (prompt injection) is demoted behind
-            # every ordinary memory regardless of overlap.
+            # Primary ranking signal = exact distinctive-token overlap, but only
+            # as a GROUP boundary: candidates sharing query tokens outrank
+            # zero-overlap candidates. Within a group the fused RRF score (dense
+            # + lexical + graph, decay-weighted) decides — a created_at
+            # tie-break inside the group would systematically surface the
+            # OLDEST rows at scale, burying both zero-overlap semantic matches
+            # and newly-inserted facts behind old noise. Equal-float ties fall
+            # back to the established (older) fact, then node id for stability.
             poison_bucket = 1 if _looks_like_injection(content) else 0
             fused_scores.append((poison_bucket, -int(ov_scores[idx]), created_at or "", weighted_score, node_id, content, node_proj, amx_scores[idx]))
 
-        fused_scores.sort(key=lambda x: (x[0], x[1], x[2], -x[3]))
+        # Two ranking regimes, chosen by whether the query lexically anchors
+        # to ANY candidate:
+        # - max_ov > 0: overlap groups lead, established (older) fact first
+        #   within a group — float-level dense noise must never reorder silent
+        #   near-dup conflicts (mutation vs established fact). Weighted RRF is
+        #   only the float-tie fallback.
+        # - max_ov == 0: pure-semantic query — every candidate is zero-overlap,
+        #   so overlap groups and a created_at tie-break would surface the
+        #   OLDEST rows regardless of meaning and bury the dense match. The
+        #   fused dense/RRF score decides alone.
+        max_ov = max(ov_scores) if ov_scores else 0
+        if max_ov > 0:
+            fused_scores.sort(key=lambda x: (x[0], x[1], x[2], -x[3], x[4]))
+        else:
+            fused_scores.sort(key=lambda x: (x[0], -x[3], x[2], x[4]))
 
         # Read-time supersession (marker asymmetry). Write-time tombstoning of
         # lexical corrections is structurally ambiguous, so a correction stored
