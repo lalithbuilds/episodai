@@ -548,6 +548,10 @@ def search_memory(
         norm_ov = _min_max_norm(ov_scores)
         ov_ranked = sorted(range(len(all_candidate_rows)), key=lambda i: norm_ov[i], reverse=True)
         ov_rank_map = {idx: rank + 1 for rank, idx in enumerate(ov_ranked)}
+        # When every overlap is zero the ov ranking is arbitrary index order —
+        # pure noise, and the ov channel is the loudest (1.5). Neutralize it so
+        # pure-semantic queries rank by dense/lex/graph alone.
+        ov_neutral = not ov_scores or max(ov_scores) == 0
 
         fts_indices = list(range(fts_count))
         fts_raw_scores = [-float(all_candidate_rows[i][5]) for i in fts_indices]
@@ -564,7 +568,7 @@ def search_memory(
         for idx, r in enumerate(all_candidate_rows):
             node_id, content, created_at, last_accessed_at, _, rank, importance, node_proj = r
 
-            r_ovl = ov_rank_map.get(idx, 1000)
+            r_ovl = (k_rrf + 1) if ov_neutral else ov_rank_map.get(idx, 1000)
             r_dense = dense_rank_map.get(idx, 1000)
             r_lex = lex_rank_map.get(idx, 1000)
 
