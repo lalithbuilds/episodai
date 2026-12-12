@@ -53,9 +53,30 @@ def test_project_namespaces():
     assert "Project: beta_proj" in res_beta
 
 def test_deduplication_agent():
-    # Save 2 identical concepts
-    save_memory("We standardize strictly on Python 3.10 and FastMCP.", project="dedupe_test", importance=5)
-    save_memory("We standardize strictly on Python 3.10 and FastMCP.", project="dedupe_test", importance=6)
+    # Write-time dedup: an identical save bumps the original instead of
+    # storing a second row.
+    first = save_memory("We standardize strictly on Python 3.10 and FastMCP.", project="dedupe_test", importance=5)
+    second = save_memory("We standardize strictly on Python 3.10 and FastMCP.", project="dedupe_test", importance=6)
+    assert "Duplicate of existing memory" in second
+    assert first.split()[2] in second
+
+    # The maintenance agent still merges legacy rows written before the
+    # write-time dedup existed (simulated with direct inserts that copy the
+    # original row's embedding blob, as legacy rows carry one).
+    conn = get_db()
+    try:
+        blob = conn.execute(
+            "SELECT embedding FROM nodes WHERE project = 'dedupe_test' AND embedding IS NOT NULL LIMIT 1"
+        ).fetchone()[0]
+        for _ in range(2):
+            conn.execute(
+                "INSERT INTO nodes (id, type, content, created_at, updated_at, project, embedding) "
+                "VALUES (?, 'memory', 'We standardize strictly on Python 3.10 and FastMCP.', datetime('now'), datetime('now'), 'dedupe_test', ?)",
+                (str(__import__("uuid").uuid4()), blob),
+            )
+        conn.commit()
+    finally:
+        conn.close()
 
     res = deduplicate_memories(similarity_threshold=0.90, project="dedupe_test")
     assert "Deduplication Complete" in res

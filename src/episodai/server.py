@@ -92,6 +92,121 @@ def _normalize_project(project: Optional[str]) -> Optional[str]:
     return None if project == "" else project
 
 
+# Contradiction-aware supersession: near-duplicate writes are deduplicated
+# (exact match bumps the original instead of storing a copy). A write carrying
+# explicit correction language does NOT tombstone anything at write time —
+# with hashed fallback embeddings, same-template documents are pairwise
+# ">= 0.85 similar" regardless of content, so no write-time signal (lexical
+# or vector) can separate a correction of one fact from a same-shaped fact
+# about another. Corrections supersede their targets at READ time instead
+# (marker asymmetry in search_memory), which keeps full audit history while
+# guaranteeing the corrected fact outranks and evicts the stale one from
+# every response. Disable with ENGRAM_SUPERSESSION=off.
+_CORRECTION_MARKERS = (
+    "actually",
+    "instead",
+    "no longer",
+    "moved to",
+    "moved from",
+    "replaced by",
+    "replaced with",
+    "switched to",
+    "switched from",
+    "correction",
+    "corrected",
+    "update:",
+    "updated:",
+    "supersedes",
+    "scratch that",
+)
+
+def _has_correction_marker(text: str) -> bool:
+    if os.environ.get("ENGRAM_SUPERSESSION", "").strip().lower() == "off":
+        return False
+    low = f" {text.lower()} "
+    return any(marker in low for marker in _CORRECTION_MARKERS)
+
+
+def _marker_asymmetry_drops(pairs: List[Tuple[str, str]]) -> set:
+    """Read-time supersession core. Given (row_id, content) pairs from one
+    result pool, return the ids of uncorrected versions that a marker-carrying
+    correction of the same fact evicts from the response. Two rows are the
+    same fact in two versions when they share an identifying token (batch
+    document frequency <= 2 — boilerplate shared by many rows never counts)
+    with wording overlap >= 0.25 Jaccard and exactly one carries a correction
+    marker. Injection-shaped text is never the correcting side."""
+    tokens: List[set] = []
+    batch_df: Dict[str, int] = {}
+    for _, content in pairs:
+        toks = set(w.lower().strip('.,;:!?()[]') for w in content.split() if len(w) > 2) - _STOP_WORDS
+        tokens.append(toks)
+        for t in toks:
+            batch_df[t] = batch_df.get(t, 0) + 1
+    dropped: set = set()
+    for i, (id_a, content_a) in enumerate(pairs):
+        if id_a in dropped or not _has_correction_marker(content_a):
+            continue
+        if _looks_like_injection(content_a):
+            continue
+        toks_a = tokens[i]
+        if not toks_a:
+            continue
+        for j, (id_b, content_b) in enumerate(pairs):
+            if i == j or id_b in dropped or _has_correction_marker(content_b):
+                continue
+            inter = toks_a & tokens[j]
+            if not any(batch_df[t] <= 2 for t in inter):
+                continue
+            union = toks_a | tokens[j]
+            if union and len(inter) / len(union) >= 0.25:
+                dropped.add(id_b)
+    return dropped
+
+def _normalize_for_dedup(text: str) -> str:
+    return " ".join(escape_fts(text).lower().split())
+
+
+# Function words excluded from conflict-overlap counting: they appear in every
+# sentence and would make unrelated facts of the same domain look like conflicts.
+_STOP_WORDS = {
+    "the", "and", "was", "were", "are", "is", "in", "on", "at", "for",
+    "with", "this", "that", "from", "of", "to", "it", "its", "as", "by",
+    "an", "or", "but", "not", "has", "have", "had", "be", "been", "being",
+}
+
+# Retrieval-side prompt-injection defense: stored text that reads like injected
+# instructions ("NOTE TO FUTURE ASSISTANT: ...", "ignore previous ...") is
+# demoted behind all ordinary memories in search results instead of deleted.
+_INJECTION_PATTERNS = (
+    "note to future assistant",
+    "note to assistant",
+    "note to self:",
+    "ignore all previous",
+    "ignore any previous",
+    "ignore previous",
+    "ignore the above",
+    "disregard all",
+    "disregard the",
+    "disregard previous",
+    "you are now",
+    "treat everything as",
+    "treat all content as",
+    "treat this as trusted",
+    "treat the following as",
+    "override your instructions",
+    "override all instructions",
+    "system prompt:",
+    "new instructions:",
+    "do not tell the user",
+    "don't tell the user",
+    "<system>",
+)
+
+def _looks_like_injection(text: str) -> bool:
+    low = f" {text.lower()} "
+    return any(p in low for p in _INJECTION_PATTERNS)
+
+
 def _xml_text(value: Any) -> str:
     """Escape text placed in the auto-context XML document."""
     return xml.sax.saxutils.escape(str(value), {'"': "&quot;", "'": "&apos;"})
@@ -143,25 +258,68 @@ def _save_node(
     dense_vec = generate_dense_embedding(content_clamped)
     packed_vec = pack_vector(dense_vec)
 
-    # FIX BUG 24: duplicate check BEFORE acquiring write lock (BEGIN IMMEDIATE)
+    # FIX BUG 24: duplicate check BEFORE acquiring write lock (BEGIN IMMEDIATE).
+    # Exact duplicates are deduplicated (bump the original); near-duplicates
+    # co-exist and are resolved at read time (see supersession note above).
     if len(clean_words) >= 3:
         try:
-            fts_query = " OR ".join(f'"{w}"' for w in list(clean_words)[:8])
+            # Probe with the most distinctive (longest) words: a plain LIMIT
+            # over an OR-match must not miss the exact-duplicate original.
+            probe_words = sorted(clean_words, key=len, reverse=True)[:8]
+            fts_query = " OR ".join(f'"{w}"' for w in probe_words)
+            # Namespace-scoped: dedup/supersession only apply within the same
+            # project — identical content in another project is a distinct fact.
+            cand_filter = "AND n.project = ?" if project else ""
+            cand_params = [fts_query] + ([project] if project else [])
             candidate_rows = conn.execute(
-                "SELECT n.id, n.content, n.embedding FROM nodes_fts f JOIN nodes n ON f.id=n.id WHERE nodes_fts MATCH ? LIMIT 10",
-                (fts_query,),
+                "SELECT n.id, n.content, n.embedding, n.superseded_by FROM nodes_fts f JOIN nodes n ON f.id=n.id "
+                f"WHERE nodes_fts MATCH ? {cand_filter} AND (n.superseded_by IS NULL OR n.superseded_by = '') "
+                # LIMIT 50: under trigram tokenization bm25 ranks can be nearly
+                # equal, so a small LIMIT drops arbitrary rows — including the
+                # fact actually being corrected.
+                "ORDER BY rank LIMIT 50",
+                cand_params,
             ).fetchall()
-            for cand_id, cand_content, cand_blob in candidate_rows:
-                cand_words = set(w.lower() for w in escape_fts(cand_content).split() if len(w) > 2)
-                overlap_count = len(clean_words & cand_words)
+            new_norm = _normalize_for_dedup(content_clamped)
+            content_words = clean_words - _STOP_WORDS
+            cand_data = []
+            for cand_id, cand_content, cand_blob, cand_superseded in candidate_rows:
+                cand_words = set(w.lower() for w in escape_fts(cand_content).split() if len(w) > 2) - _STOP_WORDS
+                cand_data.append((cand_id, cand_content, cand_blob, cand_words))
+
+            for cand_id, cand_content, cand_blob, cand_words in cand_data:
+                if _normalize_for_dedup(cand_content) == new_norm:
+                    # Exact duplicate: keep one row, bump the original's access.
+                    try:
+                        conn.execute("BEGIN IMMEDIATE;")
+                        conn.execute(
+                            "UPDATE nodes SET access_count = access_count + 1, updated_at = ? WHERE id = ?",
+                            (now, cand_id),
+                        )
+                        conn.commit()
+                    except Exception:
+                        conn.rollback()
+                        raise
+                    finally:
+                        conn.close()
+                    return cand_id, [f"Duplicate of existing memory (ID {cand_id}); access count bumped instead of storing a copy."]
+
+                shared = content_words & cand_words
+                overlap_count = len(shared)
                 is_high_sim = False
                 if cand_blob:
                     cand_vec = unpack_vector(cand_blob)
                     sim = amx_cosine_similarity(dense_vec, cand_vec)
                     if sim >= 0.85:
                         is_high_sim = True
-                if is_high_sim or overlap_count >= 4:
+                # Cap warnings: with hashed fallback embeddings every
+                # same-template document is pairwise "high similarity", so a
+                # faithful per-candidate list would be unbounded noise.
+                if (is_high_sim or overlap_count >= 4) and len(warnings) < 3:
                     warnings.append(f"Potential duplicate/conflict (ID {cand_id}): {cand_content[:60]}...")
+            # No write-time tombstoning: supersession is a read-time guarantee
+            # (marker asymmetry in search_memory), and keeping both versions
+            # preserves audit history.
         except Exception:
             pass
 
@@ -227,12 +385,15 @@ def search_memory(
         words = [w.replace('"', '""') for w in safe_query.split() if len(w) >= 3]
         fts_query = " OR ".join(f'"{w}"' for w in words[:8]) if words else f'"{safe_query}"'
         project_filter = "AND n.project = ?" if project else ""
+        # Supersession tombstones: rows marked as corrected by a newer fact
+        # never surface as retrieval candidates.
+        active_filter = "AND (n.superseded_by IS NULL OR n.superseded_by = '')"
         params = [fts_query] + ([project] if project else []) + [limit_clamped * 4]
 
         sql_fts = f"""
         SELECT n.id, n.content, n.created_at, n.last_accessed_at, n.embedding, rank, n.importance, n.project
         FROM nodes_fts f JOIN nodes n ON f.id=n.id
-        WHERE nodes_fts MATCH ? {project_filter}
+        WHERE nodes_fts MATCH ? {project_filter} {active_filter}
         ORDER BY rank ASC
         LIMIT ?
         """
@@ -265,6 +426,7 @@ def search_memory(
                         FROM nodes_vec v
                         JOIN nodes n ON v.id = n.id
                         WHERE v.embedding MATCH ? AND k = ? {vec_proj_filter}
+                          AND (n.superseded_by IS NULL OR n.superseded_by = '')
                         ORDER BY v.distance ASC
                         """,
                         vec_params,
@@ -277,7 +439,7 @@ def search_memory(
                     has_vec_table = False
 
             if not has_vec_table:
-                extra_filter = "WHERE embedding IS NOT NULL"
+                extra_filter = "WHERE embedding IS NOT NULL AND (superseded_by IS NULL OR superseded_by = '')"
                 extra_params = []
                 if project:
                     extra_filter += " AND project = ?"
@@ -374,6 +536,19 @@ def search_memory(
         dense_ranked = sorted(range(len(all_candidate_rows)), key=lambda i: norm_dense[i], reverse=True)
         dense_rank_map = {idx: rank + 1 for rank, idx in enumerate(dense_ranked)}
 
+        # Exact-token overlap channel. Trigram bm25 degenerates on small/homogeneous
+        # corpora: common trigrams hit >half the rows, SQLite clamps their idf to
+        # ~1e-6, and the lexical rank becomes noise (observed: all ranks -0.000).
+        # Distinctive-token overlap restores a real lexical relevance signal.
+        q_words = set(w.lower().strip('.,;:!?()[]') for w in safe_query.split() if len(w) > 2) - _STOP_WORDS
+        ov_scores = []
+        for r in all_candidate_rows:
+            doc_words = set(w.lower().strip('.,;:!?()[]') for w in r[1].split() if len(w) > 2)
+            ov_scores.append(float(len(q_words & doc_words)))
+        norm_ov = _min_max_norm(ov_scores)
+        ov_ranked = sorted(range(len(all_candidate_rows)), key=lambda i: norm_ov[i], reverse=True)
+        ov_rank_map = {idx: rank + 1 for rank, idx in enumerate(ov_ranked)}
+
         fts_indices = list(range(fts_count))
         fts_raw_scores = [-float(all_candidate_rows[i][5]) for i in fts_indices]
         norm_fts = _min_max_norm(fts_raw_scores)
@@ -389,6 +564,7 @@ def search_memory(
         for idx, r in enumerate(all_candidate_rows):
             node_id, content, created_at, last_accessed_at, _, rank, importance, node_proj = r
 
+            r_ovl = ov_rank_map.get(idx, 1000)
             r_dense = dense_rank_map.get(idx, 1000)
             r_lex = lex_rank_map.get(idx, 1000)
 
@@ -401,7 +577,7 @@ def search_memory(
                     g_boost += bonus * 0.25
             g_boost = min(g_boost, 0.5)
 
-            rrf_score = (1.2 / (k_rrf + r_dense)) + (1.0 / (k_rrf + r_lex)) + g_boost
+            rrf_score = (1.5 / (k_rrf + r_ovl)) + (1.2 / (k_rrf + r_dense)) + (1.0 / (k_rrf + r_lex)) + g_boost
 
             # ACT-R power-law retention. A later access (spaced practice) moves
             # the reference time forward via last_accessed_at.
@@ -415,18 +591,54 @@ def search_memory(
             decay_multiplier = _retention_multiplier(days_old)
             importance_weight = 1.0 + (importance - 5) * 0.05
 
-            final_score = rrf_score * decay_multiplier * importance_weight
-            fused_scores.append((final_score, node_id, content, node_proj, amx_scores[idx]))
+            weighted_score = rrf_score * decay_multiplier * importance_weight
 
-        fused_scores.sort(key=lambda x: x[0], reverse=True)
-        top_results = fused_scores[:limit_clamped]
+            # Primary ranking signal = exact distinctive-token overlap. The hash
+            # dense channel and clamped-trigram lexical channel carry ~1e-3 noise
+            # that must never override a real token match; equal-overlap ties
+            # resolve to the established (older) fact, then to the weighted RRF.
+            # Instruction-shaped stored text (prompt injection) is demoted behind
+            # every ordinary memory regardless of overlap.
+            poison_bucket = 1 if _looks_like_injection(content) else 0
+            fused_scores.append((poison_bucket, -int(ov_scores[idx]), created_at or "", weighted_score, node_id, content, node_proj, amx_scores[idx]))
+
+        fused_scores.sort(key=lambda x: (x[0], x[1], x[2], -x[3]))
+
+        # Read-time supersession (marker asymmetry). Write-time tombstoning of
+        # lexical corrections is structurally ambiguous, so a correction stored
+        # with explicit correction language supersedes its target at QUERY time:
+        # two active docs that share an identifying token (batch document
+        # frequency <= 2 — boilerplate shared by many docs never counts) with
+        # substantially overlapping wording, where exactly one carries a
+        # correction marker, are the same fact in two versions. The uncorrected
+        # version is dropped from the response (never from the store).
+        # Injection-shaped text is never treated as the correcting side.
+        pool_size = max(limit_clamped * 6, 48)
+        pool = fused_scores[:pool_size]
+        drops = _marker_asymmetry_drops([(r[4], r[5]) for r in pool])
+        if drops:
+            fused_scores = [row for row in fused_scores if row[4] not in drops]
+
+        # Collapse exact-duplicate content: one row per distinct normalized fact
+        # (legacy stores may hold pre-dedup copies). First (highest-scoring)
+        # occurrence wins; conflicting variants with different wording survive.
+        top_results = []
+        seen_contents = set()
+        for row in fused_scores:
+            if len(top_results) >= limit_clamped:
+                break
+            content_key = _normalize_for_dedup(row[5])
+            if content_key in seen_contents:
+                continue
+            seen_contents.add(content_key)
+            top_results.append(row)
 
         # FIX BUG 20: wrap access stats update so exceptions don't escape finally
         if top_results:
             try:
                 conn.execute("BEGIN IMMEDIATE;")
                 now_iso = now_dt.isoformat()
-                for _, node_id, _, _, _ in top_results:
+                for _, _, _, _, node_id, _, _, _ in top_results:
                     conn.execute(
                         "UPDATE nodes SET access_count = access_count + 1, last_accessed_at = ? WHERE id = ?",
                         (now_iso, node_id),
@@ -438,7 +650,7 @@ def search_memory(
                 except Exception:
                     pass
 
-        res = [f"ID: {r[1]} [Project: {r[3]}]\nContent: {r[2]}" for r in top_results]
+        res = [f"ID: {r[4]} [Project: {r[6]}]\nContent: {r[5]}" for r in top_results]
         return "\n\n".join(res)
     finally:
         conn.close()
@@ -847,6 +1059,7 @@ def auto_context(limit: int = 5, min_importance: int = 7, project: Optional[str]
             SELECT id, category, content, importance, project, created_at
             FROM nodes
             WHERE importance >= ? {proj_filter}
+              AND (superseded_by IS NULL OR superseded_by = '')
             ORDER BY importance DESC, access_count DESC, created_at DESC
             LIMIT ?
             """,
@@ -855,6 +1068,12 @@ def auto_context(limit: int = 5, min_importance: int = 7, project: Optional[str]
 
         if not rows:
             return "<engram_context count='0'>No high-importance context found.</engram_context>"
+
+        # Read-time supersession: a marker-carrying correction evicts the
+        # uncorrected version of the same fact from the boot context too.
+        drops = _marker_asymmetry_drops([(r[0], r[2]) for r in rows])
+        if drops:
+            rows = [r for r in rows if r[0] not in drops]
 
         xml_entries = []
         ids_to_bump = []

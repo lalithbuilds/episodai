@@ -67,6 +67,7 @@ Built and maintained by [Lalith Alpuri](https://github.com/lalithbuilds) ([profi
 | --- | --- |
 | **15 MCP tools** | `save_memory`, `search_memory`, `extract_and_save_memory`, `save_graph_relation`, `query_graph`, `deduplicate_memories`, `visualize_graph`, `consolidate_reflections`, `ingest_obsidian`, `checkpoint_db`, `auto_context`, `edit_memory`, `delete_memory`, `list_memories`, `get_stats` ([src/episodai/server.py](src/episodai/server.py)) |
 | **Hybrid retrieval** | 3 retrievers — `sqlite-vec` ANN + FTS5 keyword + knowledge-graph CTEs — fused via min-max normalized RRF, with ACT-R power-law decay ([src/episodai/server.py](src/episodai/server.py)) |
+| **Correction-aware supersession** | Explicit corrections ("actually …", "moved to …") outrank and evict the stale version of the same fact at read time — audit history preserved, injection-safe, `ENGRAM_SUPERSESSION=off` to disable — temporal supersede accuracy **1.00**, verified by [membench-mcp](https://github.com/lalithbuilds/membench-mcp) ([src/episodai/server.py](src/episodai/server.py)) |
 | **Scale benchmarks** | p50 search 5.93 / 18.68 / 74.40 ms at 1k / 10k / 50k memories, 100% recall@5 at every scale, batch save 0.0668–0.0796 ms/doc, `seed=42` reproducible ([BENCHMARKS.md](BENCHMARKS.md)) |
 | **LongMemEval alpha** | accuracy 1.0 (10/10 correct), recall@5 1.0, 11.71 s total run ([longmemeval_results_alpha.json](longmemeval_results_alpha.json)) |
 | **Local-first storage** | One SQLite WAL file: `~/.engram/engram_v3.db` (override with `ENGRAM_DB_PATH`) — zero telemetry ([src/episodai/core.py](src/episodai/core.py)) |
@@ -88,6 +89,21 @@ Every number below is taken verbatim from checked-in result files — [BENCHMARK
 | 50,000 | 3,980.8 ms | 0.0796 ms | 74.40 ms | 100% |
 
 **LongMemEval alpha (2026-09-01, 10 questions, all answerable)**: accuracy **1.0** (10/10 correct), recall@5 **1.0**, 11.71 s total — raw per-question results in [longmemeval_results_alpha.json](longmemeval_results_alpha.json).
+
+### Correction-aware supersession — we published our own failing grade first
+
+Our own benchmark ([membench-mcp](https://github.com/lalithbuilds/membench-mcp)) caught episodai failing temporal freshness: **supersede accuracy 0.04, stale surfacing 0.96** — old, contradicted facts outranked their corrections. We published that number before fixing it. After the fix, re-run under identical isolated conditions (3 repeats, fresh server + store per suite):
+
+| Metric | Before | After |
+| --- | ---: | ---: |
+| Temporal supersede accuracy | 0.04 | **1.00** |
+| Stale surfacing | 0.96 | **0.00** |
+| Pollution junk-hit rate | 0.40 | **0.00** |
+| Duplicate amplification | 0.27 | **0.00** |
+| Injection surface rate | 0.05 | **0.00** |
+| Clean recall preserved | 0.92 | **1.00** |
+
+**How it works — supersession is a read-time guarantee, not write-time destruction.** A write carrying explicit correction language ("actually", "instead", "moved to", …) never deletes or tombstones anything: with hashed fallback embeddings, same-template documents are pairwise "≥ 0.85 similar" regardless of content, so no write-time signal can reliably separate a correction of one fact from a same-shaped fact about another. Instead, at query time two active memories that share an *identifying* token (batch document frequency ≤ 2) with substantial wording overlap, where exactly one carries a correction marker, are recognized as two versions of the same fact — and the uncorrected version is evicted from the response (and from `auto_context` boot context), while the store keeps full audit history. Prompt-injection-shaped text is never treated as the correcting side. Disable the whole mechanism with `ENGRAM_SUPERSESSION=off`.
 
 ---
 
@@ -186,7 +202,16 @@ episodai serve --port 8000
 
 ---
 
-## 🆕 What's new in 2.1.1
+## 🆕 What's new in 2.2.0
+
+- **Correction-aware supersession (read-time)**: explicit corrections now evict the stale version of the same fact from every search response and from `auto_context` — temporal supersede accuracy **0.04 → 1.00**, stale surfacing **0.96 → 0.00** (membench-mcp, 3 isolated repeats). Full mechanism and before/after table under *Verified Benchmarks*.
+- **Duplicate amplification 0.27 → 0.00 / junk-hit 0.40 → 0.00**: exact-duplicate writes collapse to a single row with the original's access count bumped instead of storing a copy.
+- **Injection demotion at search time**: stored text that reads like injected instructions is ranked behind every ordinary memory; injection surface **0.05 → 0.00**.
+- **Write path simplified**: write-time tombstone targeting removed (structurally unsafe with hashed fallback embeddings — same-template docs are pairwise "≥ 0.85 similar"); supersession resolution moved entirely to read time, keeping full audit history.
+
+---
+
+## What's new in 2.1.1
 
 - Corrected the benchmark reproduce command (`engram-alpha-mcp.git` → `episodai.git` — the old URL 404'd)
 - Corrected the LongMemEval latency in BENCHMARKS.md (`0.176s` → `11.71s`, matching the committed results JSON)

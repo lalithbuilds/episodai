@@ -117,10 +117,17 @@ def init_db(target_path_str: Optional[str] = None, force: bool = False):
                 category TEXT DEFAULT 'general',
                 project TEXT DEFAULT 'default',
                 agent TEXT DEFAULT 'system',
+                superseded_by TEXT DEFAULT '',
                 created_at TEXT DEFAULT CURRENT_TIMESTAMP,
                 updated_at TEXT DEFAULT CURRENT_TIMESTAMP
             );
             """)
+
+            # Migration for databases created before supersession tombstones:
+            # add the column when an existing nodes table lacks it.
+            node_cols = {row[1] for row in conn.execute("PRAGMA table_info(nodes);").fetchall()}
+            if "superseded_by" not in node_cols:
+                conn.execute("ALTER TABLE nodes ADD COLUMN superseded_by TEXT DEFAULT '';")
             
             conn.execute("""
             CREATE TABLE IF NOT EXISTS edges (
