@@ -25,11 +25,20 @@ from episodai.server import (
 
 
 def test_package_version_matches_release():
+    try:
+        import tomllib
+    except ImportError:  # Python < 3.11
+        import tomli as tomllib
     import engram
     from importlib.metadata import version
 
-    assert engram.__version__ == "2.1.1"
-    assert version("episodai") == "2.1.1"
+    # Single source of truth: pyproject.toml. A version bump that misses
+    # either the package __version__ or the installed metadata fails here.
+    with open(Path(__file__).resolve().parent.parent / "pyproject.toml", "rb") as f:
+        expected = tomllib.load(f)["project"]["version"]
+
+    assert engram.__version__ == expected
+    assert version("episodai") == expected
 
 
 def test_local_extra_matches_documented_install():
