@@ -202,8 +202,9 @@ episodai serve --port 8000
 
 ---
 
-## 🆕 What's new in 2.2.0
+## 🆕 What's new in 2.2.x
 
+- **Two-regime ranking (2.2.1)**: queries that lexically anchor to stored facts keep overlap-group ranking with established-fact-first ordering; pure-semantic queries (zero token overlap) rank by the fused dense/RRF score alone with the ov channel neutralized — restores 5001-node needle retrieval and 100-distractor semantic gauntlet on the full tier.
 - **Correction-aware supersession (read-time)**: explicit corrections now evict the stale version of the same fact from every search response and from `auto_context` — temporal supersede accuracy **0.04 → 1.00**, stale surfacing **0.96 → 0.00** (membench-mcp, 3 isolated repeats). Full mechanism and before/after table under *Verified Benchmarks*.
 - **Duplicate amplification 0.27 → 0.00 / junk-hit 0.40 → 0.00**: exact-duplicate writes collapse to a single row with the original's access count bumped instead of storing a copy.
 - **Injection demotion at search time**: stored text that reads like injected instructions is ranked behind every ordinary memory; injection surface **0.05 → 0.00**.
