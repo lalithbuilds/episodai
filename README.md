@@ -46,7 +46,7 @@ Built and maintained by [Lalith Alpuri](https://github.com/lalithbuilds), also w
 - [🆕 What's new in 2.1.1](#-whats-new-in-211)
 - [Honest Limitations](#honest-limitations)
 - [Package Name Collision & Rename Strategy](#package-name-collision--rename-strategy)
-- [Competitive Comparison (Stars as of 2026-12-11)](#competitive-comparison-stars-as-of-2026-12-11)
+- [Related Projects in the Agent-Memory Stack](#related-projects-in-the-agent-memory-stack)
 - [Roadmap & Benchmarks](#roadmap--benchmarks)
 - [License](#license)
 
@@ -237,16 +237,13 @@ Because `engram` collides with the 8.4k-star Go project [`Gentleman-Programming/
 
 ---
 
-## Competitive Comparison (Stars as of 2026-12-11)
+## Related Projects in the Agent-Memory Stack
 
-| Feature | **EpisodAI** (1 ★) | `doobidoo/mcp-memory-service` (2,204 ★, closest rival) | `mem0` (70,336 ★) | `cognee` (33,947 ★) | `letta` (25,711 ★) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Stack** | Python + Official MCP SDK + `sqlite-vec` + FTS5 + Graph | Python + `sqlite-vec` + Graph + MCP | Cloud SaaS / heavy stack | Python + LLM/graph pipelines | Agent runtime + DB |
-| **Offline / No API Keys** | **Yes** (core hash fallback / local ONNX) | Local ML models | Cloud-first / API keys | Requires LLM/embedding keys | Requires LLM API keys |
-| **Retrieval** | `sqlite-vec` ANN + FTS5 + Graph (normalized RRF) | `sqlite-vec` + Graph | Cloud vector / graph | Vector + graph | Multi-tier agent memory |
-| **Privacy** | **Local SQLite, zero telemetry** | Local SQLite | Hosted cloud option | Depends on LLM provider | Depends on LLM provider |
-
----
+| Project | Role |
+|---|---|
+| **[EpisodAI](https://github.com/lalithbuilds/episodai)** | Hybrid local agent memory using vector, full-text, and graph retrieval. |
+| **[Episoda Core MCP](https://github.com/lalithbuilds/episoda-core-mcp)** | Minimal offline memory with Python standard library and SQLite FTS5. |
+| **[membench-mcp](https://github.com/lalithbuilds/membench-mcp)** | Evaluates memory-server behavior over MCP stdio; first-party results are disclosed above. |
 
 ## Roadmap & Benchmarks
 
