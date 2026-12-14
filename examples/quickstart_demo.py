@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Engram Alpha Interactive Quickstart Demo
+EpisodAI Interactive Quickstart Demo
 Demonstrates sub-millisecond local memory, 4-Way RRF hybrid retrieval,
 ACT-R cognitive decay, and bi-temporal knowledge graph capabilities in under 5 seconds.
 """
@@ -15,8 +15,8 @@ from pathlib import Path
 # Add src to sys.path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from engram.core import init_db
-from engram.server import (
+from episodai.core import init_db
+from episodai.server import (
     save_memory, 
     save_graph_relation, 
     search_memory, 
@@ -46,9 +46,9 @@ def measure_time(func, *args, **kwargs):
     return res, latency_ms
 
 def main():
-    print(f"{C_GREEN}Initializing Engram Alpha Quickstart Demo...{C_RESET}")
+    print(f"{C_GREEN}Initializing EpisodAI Quickstart Demo...{C_RESET}")
     
-    # 1. Initialize an isolated Engram Alpha database in a temporary directory
+    # 1. Initialize an isolated EpisodAI database in a temporary directory
     temp_dir = tempfile.mkdtemp(prefix="engram_demo_")
     db_path = os.path.join(temp_dir, "demo.sqlite")
     os.environ["ENGRAM_DB_PATH"] = db_path
@@ -61,7 +61,7 @@ def main():
     
     decisions = [
         ("We chose SQLite WAL mode to allow multiple concurrent readers alongside a single writer.", 9),
-        ("Engram Alpha uses 4-Way RRF Hybrid Search: dense semantic vectors, exact FTS5 trigrams, graph spreading activation, and ACT-R decay.", 10),
+        ("EpisodAI uses 4-Way RRF Hybrid Search: dense semantic vectors, exact FTS5 trigrams, graph spreading activation, and ACT-R decay.", 10),
         ("Hardware acceleration leverages Apple AMX, C-BLAS, and standard library IEEE 754 float parity.", 8)
     ]
     
@@ -70,8 +70,8 @@ def main():
         print(f"  {C_GREEN}✓{C_RESET} Saved memory (Importance: {imp}) in {C_BOLD}{latency:.2f}ms{C_RESET}")
         
     relations = [
-        ("EngramAlpha", "uses", "SQLite_WAL", 1.0, "2024-01-01", ""),
-        ("EngramAlpha", "implements", "4_Way_RRF", 0.9, "2024-02-15", ""),
+        ("EpisodAI", "uses", "SQLite_WAL", 1.0, "2024-01-01", ""),
+        ("EpisodAI", "implements", "4_Way_RRF", 0.9, "2024-02-15", ""),
         ("SQLite_WAL", "enables", "Concurrent_Reads", 1.0, "2000-01-01", "")
     ]
     

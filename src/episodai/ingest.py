@@ -148,7 +148,7 @@ def ingest_single_obsidian_file(file_path: Path, project: str = "default") -> Di
 def ingest_obsidian_vault(vault_path_str: str, project: str = "default") -> Dict[str, Any]:
     """
     Scans an entire Obsidian vault and ingests nodes, edges, and dense vectors
-    into Engram Alpha SQLite in parallel SIMD batches.
+    into EpisodAI SQLite in parallel SIMD batches.
     """
     vault_path = Path(vault_path_str).expanduser().resolve()
     if not vault_path.exists() or not vault_path.is_dir():
@@ -264,7 +264,7 @@ def watch_obsidian_vault(vault_path_str: str, project: str = "default", poll_int
     Monitors file hash changes and syncs updates differentially into the memory graph.
     """
     vault_path = Path(vault_path_str).expanduser().resolve()
-    print(f"👁️ Engram Alpha Live Watcher active on: {vault_path} (Project: {project})")
+    print(f"👁️ EpisodAI Live Watcher active on: {vault_path} (Project: {project})")
     
     file_hashes: Dict[str, str] = {}
 

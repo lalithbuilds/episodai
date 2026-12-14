@@ -21,11 +21,10 @@
 **30-second start** — no clone needed:
 
 ```bash
-pip install episodai
-uvx episodai-mcp
+uvx --from episodai episodai-mcp
 ```
 
-![EpisodAI demo](assets/demo.gif)
+![EpisodAI demo](assets/demo.gif?v=2)
 
 **EpisodAI is an offline-capable local MCP memory server built on the official MCP Python SDK with 15 tools, `sqlite-vec` ANN + FTS5 + graph memory with min-max normalized RRF fusion, Obsidian ingest, and a test-verified HTTP bridge—keeping all data in local SQLite with zero telemetry.**
 
@@ -148,17 +147,17 @@ Our own benchmark ([membench-mcp](https://github.com/lalithbuilds/membench-mcp))
 **Claude Code:**
 
 ```bash
-claude mcp add episodai -- uvx episodai-mcp
+claude mcp add episodai -- uvx --from episodai episodai-mcp
 ```
 
-**Cursor / Codex / ChatGPT / any MCP client** — point your `mcpServers` config at the same server:
+**Clients supporting mcpServers JSON and local stdio** — point your `mcpServers` config at the same server:
 
 ```json
 {
   "mcpServers": {
     "episodai": {
       "command": "uvx",
-      "args": ["episodai-mcp"]
+      "args": ["--from", "episodai", "episodai-mcp"]
     }
   }
 }
@@ -168,7 +167,7 @@ claude mcp add episodai -- uvx episodai-mcp
 
 ## Quickstart (Verified)
 
-Also on PyPI — no clone needed: `pip install episodai` (run the MCP server with `uvx episodai-mcp`).
+Also on PyPI — no clone needed: `pip install episodai` (run the MCP server with `uvx --from episodai episodai-mcp`).
 
 ### 1. Install and run tests
 

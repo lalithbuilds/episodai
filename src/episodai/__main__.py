@@ -1,5 +1,5 @@
 """
-Engram Alpha Main Entrypoint.
+EpisodAI Main Entrypoint.
 Allows running the MCP server directly via `python -m engram`.
 """
 

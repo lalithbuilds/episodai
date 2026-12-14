@@ -1,6 +1,6 @@
 """
-Engram Alpha CLI (Universal Production-Grade Architecture)
-Full command-line interface for Engram Alpha MCP:
+EpisodAI CLI (Universal Production-Grade Architecture)
+Full command-line interface for EpisodAI MCP:
 Memory recall, search, graph exploration, live obsidian sync,
 import/export, curses TUI, HTTP OpenAPI gateway, and hardware benchmarks.
 """
@@ -42,7 +42,7 @@ from .amx import (
 def cmd_doctor():
     """Diagnose local system environment, active embedding model, and vector indexing tier."""
     print("=" * 65)
-    print("🏥 ENGRAM ALPHA SYSTEM & HARDWARE DIAGNOSTIC")
+    print("🏥 EpisodAI SYSTEM & HARDWARE DIAGNOSTIC")
     print("=" * 65)
     tier = get_acceleration_tier()
     model = get_embedding_model()
@@ -105,7 +105,7 @@ def setup_claude_desktop():
 def run_hardware_benchmark(num_vectors: int = 10000):
     """Run empirical throughput and vector dot product evaluation benchmark."""
     print("=" * 60)
-    print("⚡ ENGRAM ALPHA HARDWARE ACCELERATION BENCHMARK")
+    print("⚡ EpisodAI HARDWARE ACCELERATION BENCHMARK")
     print("=" * 60)
     tier_name = get_acceleration_tier()
     print(f"Active Hardware Tier: {tier_name}")
@@ -223,7 +223,7 @@ def cmd_tui():
         conn.close()
 
         if not rows:
-            stdscr.addstr(0, 0, "Engram Alpha Memory Bank is empty. Press any key to exit.")
+            stdscr.addstr(0, 0, "EpisodAI Memory Bank is empty. Press any key to exit.")
             stdscr.getch()
             return
 
@@ -231,7 +231,7 @@ def cmd_tui():
         while True:
             stdscr.clear()
             h, w = stdscr.getmaxyx()
-            stdscr.addstr(0, 0, f"🧠 Engram Alpha TUI - {len(rows)} Memories - (UP/DOWN to scroll, 'q' to quit)", curses.A_REVERSE)
+            stdscr.addstr(0, 0, f"🧠 EpisodAI TUI - {len(rows)} Memories - (UP/DOWN to scroll, 'q' to quit)", curses.A_REVERSE)
 
             max_items = h - 2
             start = max(0, current_row - max_items // 2)

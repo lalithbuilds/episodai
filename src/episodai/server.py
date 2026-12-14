@@ -1245,7 +1245,7 @@ def get_stats() -> str:
         vec_indexing = "Native sqlite-vec (vec0 ANN Virtual Table)" if has_vec else "Hardware AMX / BLAS Full-Scan"
 
         return (
-            f"🧠 Engram Alpha Universal MCP Stats:\n"
+            f"🧠 EpisodAI Universal MCP Stats:\n"
             f"- Total Memories / Nodes: {node_count}\n"
             f"- Knowledge Graph Edges: {edge_count}\n"
             f"- Active Projects / Namespaces: {projects}\n"

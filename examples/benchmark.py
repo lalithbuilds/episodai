@@ -2,7 +2,7 @@ import time
 import numpy as np
 
 def run_benchmark():
-    print("Engram Alpha - AMX/BLAS Vector Similarity Benchmark")
+    print("EpisodAI - AMX/BLAS Vector Similarity Benchmark")
     print("-" * 50)
     
     DIM = 384

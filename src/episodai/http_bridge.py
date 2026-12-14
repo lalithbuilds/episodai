@@ -39,7 +39,7 @@ def get_openapi_schema(host: str = "http://localhost:8000") -> Dict[str, Any]:
     return {
         "openapi": "3.0.0",
         "info": {
-            "title": "Engram Alpha Universal Memory API",
+            "title": "EpisodAI Universal Memory API",
             "description": "Sovereign Cognitive Memory & Knowledge Graph Engine for AI Agents",
             "version": __version__,
         },
@@ -154,7 +154,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>🧠 Engram Alpha Cognitive Dashboard</title>
+    <title>🧠 EpisodAI Cognitive Dashboard</title>
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
         .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 15px; }
@@ -167,7 +167,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 </head>
 <body>
     <div class="header">
-        <h2>🧠 Engram Alpha Cognitive Memory Gateway</h2>
+        <h2>🧠 EpisodAI Cognitive Memory Gateway</h2>
         <span id="tier-badge" style="background:#0284c7; padding:6px 12px; border-radius:20px; font-size:12px;">Connecting...</span>
     </div>
     <div class="card">
@@ -452,7 +452,7 @@ def _is_loopback_host(host: str) -> bool:
 
 
 def start_http_gateway(host: str = "127.0.0.1", port: int = 8000):
-    """Start the universal Engram Alpha Threaded HTTP & Web Agent Gateway."""
+    """Start the universal EpisodAI Threaded HTTP & Web Agent Gateway."""
     if not _is_loopback_host(host) and not os.environ.get("ENGRAM_API_KEY"):
         raise RuntimeError(
             "Refusing to listen on non-loopback address "
@@ -465,7 +465,7 @@ def start_http_gateway(host: str = "127.0.0.1", port: int = 8000):
     else:
         auth_status = "Open loopback (set ENGRAM_API_KEY before exposing this port)"
     print("=" * 70)
-    print(f"🌐 Engram Alpha Universal Web & REST Gateway Active (Threaded)")
+    print(f"🌐 EpisodAI Universal Web & REST Gateway Active (Threaded)")
     print(f"📍 Listening on: http://{host}:{port}")
     print(f"📊 Web Dashboard: http://localhost:{port}/dashboard")
     print(f"📖 OpenAPI 3.0 Specification: http://localhost:{port}/openapi.json")

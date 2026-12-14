@@ -1,5 +1,5 @@
 """
-Unit & Integration Tests for Engram Alpha HTTP & OpenAPI Web Gateway
+Unit & Integration Tests for EpisodAI HTTP & OpenAPI Web Gateway
 Tests ChatGPT Custom Actions, Claude.ai Web, Gemini Web, and Browser Extension endpoints.
 """
 
@@ -53,7 +53,7 @@ def test_http_get_openapi_endpoint():
         assert resp.status == 200
         data = json.loads(resp.read().decode())
         assert data["openapi"] == "3.0.0"
-        assert data["info"]["title"] == "Engram Alpha Universal Memory API"
+        assert data["info"]["title"] == "EpisodAI Universal Memory API"
 
 def test_http_health_check():
     with urllib.request.urlopen(f"{BASE_URL}/health") as resp:
@@ -155,7 +155,7 @@ def test_http_dashboard_endpoint():
         assert resp.status == 200
         html = resp.read().decode()
         assert "<!DOCTYPE html>" in html
-        assert "Engram Alpha Cognitive Dashboard" in html
+        assert "EpisodAI Cognitive Dashboard" in html
         assert "Force-Directed" in html or "Semantic Memory Recall" in html
         assert "innerHTML" not in html
         assert "textContent" in html
