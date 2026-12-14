@@ -15,26 +15,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <!-- PRIMARY SEO SEARCH METADATA -->
-  <title>EpisodAI — Local AI Agent Memory MCP Server | Lalith Alpuri</title>
+  <title>EpisodAI — Local MCP Memory Server | Lalith Alpuri</title>
   <meta name="description" content="EpisodAI is an open-source local memory MCP server by Lalith Alpuri. It combines SQLite persistence, hybrid retrieval, graph memory, and Obsidian workflows for AI coding agents.">
   <meta name="keywords" content="mcp, model context protocol, mcp server, claude desktop memory, cursor mcp memory, windsurf mcp, cline memory, claude code, sqlite vector search, apple silicon amx, local first memory, ai memory engine">
   <meta name="author" content="Lalith Alpuri">
   <link rel="canonical" href="https://lalithbuilds.github.io/episodai/">
   <link rel="llms-txt" href="https://lalithbuilds.github.io/episodai/llms.txt">
   <link rel="alternate" type="text/markdown" title="LLM documentation" href="https://lalithbuilds.github.io/episodai/llms.txt">
-  <link rel="alternate" type="application/rss+xml" title="Episodai Updates" href="https://lalithbuilds.github.io/episodai/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="EpisodAI Updates" href="https://lalithbuilds.github.io/episodai/feed.xml">
   
   <!-- OPEN GRAPH / SOCIAL -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lalithbuilds.github.io/episodai/">
   <meta property="og:title" content="EpisodAI — Local AI Agent Memory MCP Server">
-  <meta property="og:description" content="Local-first memory for AI coding agents — p50 search 5.93 ms @ 1k memories, 100% recall@5 at 1k–50k (BENCHMARKS.md). SQLite WAL, 4-Way RRF, and Obsidian graph sync.">
+  <meta property="og:description" content="Local-first MCP memory for AI coding agents. SQLite storage, hybrid retrieval, graph features, and Obsidian workflows by Lalith Alpuri.">
   <meta property="og:image" content="https://raw.githubusercontent.com/lalithbuilds/episodai/master/assets/social-card.png">
   
   <!-- TWITTER -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="EpisodAI — Local AI Agent Memory MCP Server">
-  <meta name="twitter:description" content="5.93 ms p50 search @ 1k memories (BENCHMARKS.md). 100% on-device SQLite WAL memory for Claude Desktop, Cursor, and Windsurf.">
+  <meta name="twitter:description" content="Local-first MCP memory for Claude Desktop, Cursor, Windsurf, and other compatible clients. See the benchmark method and source.">
   <meta name="twitter:image" content="https://raw.githubusercontent.com/lalithbuilds/episodai/master/assets/social-card.png">
 
   <!-- GOOGLE SCHEMA.ORG JSON-LD STRUCTURED DATA -->
@@ -48,7 +48,7 @@
       "EpisodAI MCP",
       "episodai"
     ],
-    "disambiguatingDescription": "Sovereign cognitive graph and memory Model Context Protocol (MCP) server authored by Lalith Alpuri (@lalithbuilds). Independent sovereign episodic memory engine.",
+    "disambiguatingDescription": "Local-first cognitive memory Model Context Protocol (MCP) server authored by Lalith Alpuri (@lalithbuilds).",
     "operatingSystem": "macOS, Linux, Windows",
     "applicationCategory": "DeveloperApplication",
     "offers": {
@@ -72,7 +72,7 @@
         "https://lalithbuilds.github.io/about.html"
       ]
     },
-    "description": "Sovereign local-first long-term memory engine for Claude Desktop, Cursor, Windsurf, and Cline. Apple Silicon AMX vector acceleration, SQLite WAL, 4-Way RRF hybrid retrieval, and Obsidian sync.",
+    "description": "Local-first memory MCP server for AI coding agents, with SQLite-backed storage, hybrid retrieval, graph features, and Obsidian workflows.",
     "softwareVersion": "2.1.1",
     "license": "https://opensource.org/licenses/MIT",
     "codeRepository": "https://github.com/lalithbuilds/episodai",
@@ -101,7 +101,7 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Episodai",
+        "name": "EpisodAI",
         "item": "https://lalithbuilds.github.io/episodai/"
       }
     ]
@@ -116,66 +116,66 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What is the fastest local memory MCP server for Claude and Cursor?",
+        "name": "What does the EpisodAI benchmark measure?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Episodai is the fastest sovereign local memory MCP server for Claude Desktop, Cursor, Windsurf, and Cline. It binds directly to Apple Silicon AMX (macOS Accelerate framework) with p50 search of 5.93 ms @ 1k memories and 100% recall@5 at 1k/10k/50k (BENCHMARKS.md), and zero cloud egress."
+          "text": "EpisodAI is a local-first memory MCP server for AI coding agents. Its published benchmark is a reference run on arm64 macOS; hardware, corpus, and configuration affect results. See BENCHMARKS.md for the environment and reproduction command."
         }
       },
       {
         "@type": "Question",
-        "name": "Is Episodai 100% private with zero cloud egress?",
+        "name": "How does EpisodAI handle stored memories?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Episodai operates strictly on-device with zero network egress, zero third-party telemetry, and zero external API dependencies. All dense vector embeddings, bi-temporal knowledge graph edges, and episodic memories are persisted in a single local SQLite Write-Ahead Logging (WAL) database."
+          "text": "EpisodAI is designed as a local-first MCP server and stores memory data in a local SQLite database. Review configured integrations and model or embedding providers for their network behavior; local storage alone does not make every optional integration offline."
         }
       },
       {
         "@type": "Question",
-        "name": "How does Episodai compare to Mem0 and Zep?",
+        "name": "How does EpisodAI differ from a managed memory service?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Unlike cloud memory platforms (Mem0, Zep) that charge monthly API subscriptions and introduce 200-500ms network roundtrip latency, Episodai is 100% free, open-source, runs entirely in-process on local hardware, and features native Obsidian markdown vault sync with 4-Way Reciprocal Rank Fusion (RRF)."
+          "text": "EpisodAI is designed for a local-first deployment with SQLite-backed memory and hybrid retrieval. Managed services may offer hosted operations and centralized administration. Compare products using the same workload, dataset, hardware, and configuration; this project does not publish a like-for-like competitor latency study."
         }
       },
       {
         "@type": "Question",
-        "name": "What is Episodai?",
+        "name": "What is EpisodAI?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Episodai is a sovereign, production-grade cognitive memory substrate and Model Context Protocol (MCP) server for local AI coding agents (Claude Desktop, Cursor, Windsurf, Cline). Authored by Lalith Alpuri (@lalithbuilds), it features Apple Silicon AMX vector acceleration, SQLite WAL storage, 4-Way Reciprocal Rank Fusion (RRF), bi-temporal knowledge graphs, and native Obsidian vault synchronization."
+          "text": "EpisodAI is a sovereign, production-grade cognitive memory substrate and Model Context Protocol (MCP) server for local AI coding agents (Claude Desktop, Cursor, Windsurf, Cline). Authored by Lalith Alpuri (@lalithbuilds), it features Apple Silicon AMX vector acceleration, SQLite WAL storage, 4-Way Reciprocal Rank Fusion (RRF), bi-temporal knowledge graphs, and native Obsidian vault synchronization."
         }
       },
       {
         "@type": "Question",
-        "name": "Who created Episodai?",
+        "name": "Who created EpisodAI?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Episodai was created by Lalith Alpuri (@lalithbuilds), also written Alpuri Lalith in family-name-first order. It is an independent open-source software project and is not affiliated with any other entities or legacy tools."
+          "text": "EpisodAI was created by Lalith Alpuri (@lalithbuilds), also written Alpuri Lalith in family-name-first order. It is an independent open-source software project and is not affiliated with any other entities or legacy tools."
         }
       },
       {
         "@type": "Question",
-        "name": "How do I run Episodai in Claude Desktop or Cursor?",
+        "name": "How do I run EpisodAI in Claude Desktop or Cursor?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Episodai runs instantly with zero manual installation using uvx. In your Cursor ~/.cursor/mcp.json or Claude Desktop configuration file, add: {\"mcpServers\": {\"episoda\": {\"command\": \"uvx\", \"args\": [\"episodai\"]}}}. For Claude Code CLI, run: claude mcp add episoda uvx episodai."
+          "text": "EpisodAI runs instantly with zero manual installation using uvx. In your Cursor ~/.cursor/mcp.json or Claude Desktop configuration file, add: {\"mcpServers\": {\"episoda\": {\"command\": \"uvx\", \"args\": [\"episodai\"]}}}. For Claude Code CLI, run: claude mcp add episodai uvx episodai."
         }
       },
       {
         "@type": "Question",
-        "name": "How is Episodai faster than Mem0 or Pinecone?",
+        "name": "What does the published EpisodAI benchmark measure?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Episodai operates 100% on-device on a single SQLite WAL file using Apple Accelerate framework C-BLAS bindings (cblas_sdot) on the Apple Silicon AMX coprocessor. It achieves 5.93 ms p50 search at 1k memories (BENCHMARKS.md) — fully on-device, with no network round-trips to cloud vector databases."
+          "text": "The reference benchmark reports a 5.93 ms p50 search at 1,000 memories on arm64 macOS with Python 3.14.8, seed 42, 20 queries, and the full local embedding install. Reproduce it with python benchmark/benchmark_scale.py; results vary by hardware and setup. See https://github.com/lalithbuilds/episodai/blob/master/BENCHMARKS.md."
         }
       },
       {
         "@type": "Question",
-        "name": "Is Episodai open-source?",
+        "name": "Is EpisodAI open-source?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, Episodai is 100% open-source software distributed under the permissive MIT License. Full source code, test suites, and documentation are available on GitHub at https://github.com/lalithbuilds/episodai."
+          "text": "Yes, EpisodAI is 100% open-source software distributed under the permissive MIT License. Full source code, test suites, and documentation are available on GitHub at https://github.com/lalithbuilds/episodai."
         }
       }
     ]
@@ -357,7 +357,7 @@
   {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    "name": "How to Configure Episodai for AI Coding Agents",
+    "name": "How to Configure EpisodAI for AI Coding Agents",
     "description": "Quickstart guide for persistent, hardware-accelerated episodic memory in Claude Desktop, Cursor IDE, Windsurf, and Claude Code CLI.",
     "step": [
       {
@@ -391,7 +391,7 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
-    "name": "Episodai Source Code",
+    "name": "EpisodAI Source Code",
     "programmingLanguage": ["Python", "C-BLAS", "SQL"],
     "runtimePlatform": "Apple Silicon AMX (M1/M2/M3/M4), macOS Accelerate, Linux AVX2/AVX-512",
     "codeRepository": "https://github.com/lalithbuilds/episodai",
@@ -412,10 +412,10 @@
   <div class="container">
     <header>
       <div class="badge-pill">v2.1.1 STABLE · SOVEREIGN LOCAL-FIRST MEMORY</div>
-      <h1>Episodai</h1>
+      <h1>EpisodAI</h1>
       <p class="lead">
-        Sovereign, hardware-accelerated cognitive memory engine for Claude Desktop, Cursor, and Windsurf by <strong>Lalith Alpuri (@lalithbuilds)</strong>.<br>
-        Apple Silicon AMX SIMD vector acceleration, SQLite WAL, 4-Way RRF hybrid retrieval, and Obsidian sync.
+        Local-first memory MCP server for AI coding agents including Claude Desktop, Cursor, and Windsurf, created by <strong>Lalith Alpuri (@lalithbuilds)</strong>.<br>
+        SQLite-backed storage, hybrid retrieval, graph features, and Obsidian workflows.
       </p>
       
       <div class="command-box">
@@ -425,50 +425,24 @@
       <div class="cta-buttons">
         <a href="https://github.com/lalithbuilds/episodai" class="btn btn-primary">View on GitHub</a>
         <a href="#quickstart" class="btn btn-secondary">Setup Guide</a>
-        <a href="https://smithery.ai/server/@lalithbuilds/episodai" class="btn btn-secondary">Smithery Verified</a>
+        <a href="https://smithery.ai/server/@lalithbuilds/episodai" class="btn btn-secondary">Smithery listing</a>
       </div>
     </header>
 
     <div class="card">
-      <h2>⚡ Latency & Architecture Comparison</h2>
-      <p style="color: var(--muted); margin-bottom: 1rem;">Why top AI agent engineers run Episodai instead of cloud vector DBs:</p>
-      <table>
-        <thead>
-          <tr>
-            <th>Feature</th>
-            <th>Cloud SaaS (Mem0 / Pinecone)</th>
-            <th>Episodai</th>
-         </tr>
-        </thead>
-        <tbody>
-         <tr>
-            <td><strong>Query Latency (p50)</strong></td>
-            <td>150ms – 1,090ms (network RTT)</td>
-            <td style="color: var(--green); font-weight: 700;">5.93 ms @ 1k (BENCHMARKS.md)</td>
-         </tr>
-         <tr>
-            <td><strong>Storage Substrate</strong></td>
-            <td>Remote cluster / Docker</td>
-            <td><strong>Single SQLite WAL Database</strong></td>
-         </tr>
-         <tr>
-            <td><strong>Retrieval Fusion</strong></td>
-            <td>Vector-only (drifts on code tokens)</td>
-            <td><strong>4-Way RRF (Vector + Trigram + Graph + ACT-R)</strong></td>
-          </tr>
-         <tr>
-            <td><strong>Data Sovereignty</strong></td>
-            <td>Third-party cloud data mining</td>
-            <td><strong>100% On-Chip POSIX 0600 Permissions</strong></td>
-          </tr>
-         <tr>
-            <td><strong>Obsidian Support</strong></td>
-            <td>None</td>
-            <td><strong>Native <code>[[wikilinks]]</code> to Knowledge Graph</strong></td>
-         </tr>
-        </tbody>
-      </table>
-    </div>
+<h2>Deployment model and retrieval</h2>
+<p style="color: var(--muted); margin-bottom: 1rem;">EpisodAI is built for a local-first setup. The right architecture depends on the workload and operating model you need.</p>
+<table>
+<thead><tr><th>Area</th><th>EpisodAI</th><th>What to evaluate</th></tr></thead>
+<tbody>
+<tr><td><strong>Memory storage</strong></td><td>Local SQLite database using WAL mode</td><td>Backups, filesystem access, and retention are the operator's responsibility.</td></tr>
+<tr><td><strong>Retrieval</strong></td><td>Hybrid ranking with vector, text, graph, and decay signals</td><td>Measure recall and latency on your own corpus and query mix.</td></tr>
+<tr><td><strong>Operations</strong></td><td>Run the MCP server alongside a compatible client</td><td>Managed services may reduce maintenance; local deployment gives direct control of the data directory.</td></tr>
+<tr><td><strong>Knowledge workflows</strong></td><td>Obsidian-related workflows are documented in the repository</td><td>Check current setup instructions and supported sync paths before adopting.</td></tr>
+</tbody>
+</table>
+<p style="color: var(--muted); margin-top: 1rem;">The published benchmark is a reference run, not a comparison against other products. <a href="https://github.com/lalithbuilds/episodai/blob/master/BENCHMARKS.md">Read its environment and reproduction command</a>, or see the <a href="https://lalithbuilds.github.io/blog/mcp-memory-benchmarking-membench.html">MCP memory benchmark methodology guide</a>.</p>
+</div>
 
     <div class="card" id="quickstart">
       <h2>🚀 10-Second Setup in Your Favorite AI Editor</h2>
@@ -476,7 +450,7 @@
       <h3 style="font-size: 1.1rem; color: var(--accent); margin-top: 1.25rem;">1. Cursor IDE (~/.cursor/mcp.json)</h3>
       <pre><code>{
   "mcpServers": {
-    "episoda": {
+    "episodai": {
       "command": "uvx",
       "args": ["episodai"]
     }
@@ -486,7 +460,7 @@
       <h3 style="font-size: 1.1rem; color: var(--accent); margin-top: 1.25rem;">2. Claude Desktop (claude_desktop_config.json)</h3>
       <pre><code>{
   "mcpServers": {
-    "episoda": {
+    "episodai": {
       "command": "uvx",
       "args": ["episodai"]
     }
@@ -494,7 +468,7 @@
 }</code></pre>
 
       <h3 style="font-size: 1.1rem; color: var(--accent); margin-top: 1.25rem;">3. Claude Code (CLI)</h3>
-      <pre><code>claude mcp add episoda uvx episodai</code></pre>
+      <pre><code>claude mcp add episodai uvx episodai</code></pre>
 
       <h3 style="font-size: 1.1rem; color: var(--accent); margin-top: 1.25rem;">4. Windsurf Editor (~/.codeium/windsurf/mcp_config.json)</h3>
       <pre><code>{
@@ -511,8 +485,8 @@
       <h2>🧠 Cognitive Engineering Pillars</h2>
       <div class="features-grid">
         <div class="feature-item">
-          <h3>Apple Silicon AMX</h3>
-          <p>Direct ctypes bindings to Apple's Accelerate framework (cblas_sdot) performing BLAS-accelerated batch dot products on-chip (p50 search 5.93 ms @ 1k — BENCHMARKS.md).</p>
+          <h3>Apple Accelerate</h3>
+          <p>Uses Apple's Accelerate BLAS integration where available for vector operations. The benchmark file documents its platform, setup, and reproduction command.</p>
         </div>
         <div class="feature-item">
           <h3>Exact Code Matching</h3>
@@ -533,43 +507,43 @@
       <h2>❓ Frequently Asked Questions (FAQ)</h2>
       
       <details style="margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
-        <summary style="font-weight: 600; cursor: pointer; color: var(--accent);">What is Episodai?</summary>
+        <summary style="font-weight: 600; cursor: pointer; color: var(--accent);">What is EpisodAI?</summary>
         <p style="color: var(--muted); margin-top: 0.5rem; font-size: 0.95rem;">
-          Episodai is a sovereign, hardware-accelerated cognitive memory Model Context Protocol (MCP) server for local AI coding agents (Claude Desktop, Cursor, Windsurf, Cline). Authored by <strong>Lalith Alpuri (@lalithbuilds)</strong>, it fuses Apple Silicon AMX vector acceleration, SQLite WAL storage, 4-Way Reciprocal Rank Fusion (RRF), bi-temporal knowledge graphs, and native Obsidian vault synchronization.
+          EpisodAI is a sovereign, hardware-accelerated cognitive memory Model Context Protocol (MCP) server for local AI coding agents (Claude Desktop, Cursor, Windsurf, Cline). Authored by <strong>Lalith Alpuri (@lalithbuilds)</strong>, it fuses Apple Silicon AMX vector acceleration, SQLite WAL storage, 4-Way Reciprocal Rank Fusion (RRF), bi-temporal knowledge graphs, and native Obsidian vault synchronization.
         </p>
       </details>
 
       <details style="margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
-        <summary style="font-weight: 600; cursor: pointer; color: var(--accent);">Who created Episodai?</summary>
+        <summary style="font-weight: 600; cursor: pointer; color: var(--accent);">Who created EpisodAI?</summary>
         <p style="color: var(--muted); margin-top: 0.5rem; font-size: 0.95rem;">
-          Episodai was created by <strong>Lalith Alpuri (@lalithbuilds)</strong>, also written <strong>Alpuri Lalith</strong> in family-name-first order. It is an independent open-source software project and is not affiliated with any other entities or legacy experimental extensions.
+          EpisodAI was created by <strong>Lalith Alpuri (@lalithbuilds)</strong>, also written <strong>Alpuri Lalith</strong> in family-name-first order. It is an independent open-source software project and is not affiliated with any other entities or legacy experimental extensions.
         </p>
       </details>
 
       <details style="margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
-        <summary style="font-weight: 600; cursor: pointer; color: var(--accent);">How do I run Episodai in Cursor or Claude Desktop?</summary>
+        <summary style="font-weight: 600; cursor: pointer; color: var(--accent);">How do I run EpisodAI in Cursor or Claude Desktop?</summary>
         <p style="color: var(--muted); margin-top: 0.5rem; font-size: 0.95rem;">
-          Run instantly via <code>uvx episodai</code> with zero dependency installation. In Cursor's <code>~/.cursor/mcp.json</code> or Claude Desktop config, configure <code>"command": "uvx"</code>, <code>"args": ["episodai"]</code>. For Claude Code CLI, run <code>claude mcp add episoda uvx episodai</code>.
+          Run instantly via <code>uvx episodai</code> with zero dependency installation. In Cursor's <code>~/.cursor/mcp.json</code> or Claude Desktop config, configure <code>"command": "uvx"</code>, <code>"args": ["episodai"]</code>. For Claude Code CLI, run <code>claude mcp add episodai uvx episodai</code>.
         </p>
       </details>
 
       <details style="margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
-        <summary style="font-weight: 600; cursor: pointer; color: var(--accent);">How fast is query retrieval?</summary>
+        <summary style="font-weight: 600; cursor: pointer; color: var(--accent);">How fast is query retrieval in the reference benchmark?</summary>
         <p style="color: var(--muted); margin-top: 0.5rem; font-size: 0.95rem;">
-          Episodai binds directly to Apple's <code>Accelerate.framework</code> (<code>cblas_sdot</code>) on Apple Silicon M-series chips to execute SIMD dot products on-chip, with p50 search of 5.93 ms at 1k memories and 100% recall@5 (BENCHMARKS.md).
+          The reference run reports a 5.93 ms p50 search at 1,000 memories on arm64 macOS. Hardware and configuration affect results; the benchmark file documents the environment and reproduction command.
         </p>
       </details>
 
       <details style="margin-bottom: 0.5rem; padding-bottom: 0.5rem;">
-        <summary style="font-weight: 600; cursor: pointer; color: var(--accent);">How does Episodai compare to Mem0 or cloud vector databases?</summary>
+        <summary style="font-weight: 600; cursor: pointer; color: var(--accent);">How should I compare EpisodAI with managed memory services?</summary>
         <p style="color: var(--muted); margin-top: 0.5rem; font-size: 0.95rem;">
-          Unlike cloud vector databases that charge monthly subscriptions and take 150ms-1,000ms over the network, Episodai runs 100% on-device on a single SQLite WAL file with zero telemetry and zero cloud egress.
+          EpisodAI focuses on a local-first deployment. A managed service can reduce local operations work; a local deployment gives the operator control over the data directory and backups. Evaluate the trade-offs for your workload and review configured integrations.
         </p>
       </details>
     </div>
 
     <footer>
-      <p>Episodai is open-source under the <a href="https://opensource.org/licenses/MIT">MIT License</a>.</p>
+      <p>EpisodAI is open-source under the <a href="https://opensource.org/licenses/MIT">MIT License</a>.</p>
       <p>Created by <a href="https://lalithbuilds.github.io/">Lalith Alpuri</a> · <a href="https://github.com/lalithbuilds">GitHub profile</a>.</p>
     </footer>
   </div>
