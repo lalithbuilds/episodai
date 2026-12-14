@@ -7,7 +7,7 @@
 [![MCP SDK](https://img.shields.io/badge/MCP-Official%20Python%20SDK-blueviolet.svg)](src/episodai/server.py)
 [![GitHub Stars](https://img.shields.io/github/stars/lalithbuilds/episodai)](https://github.com/lalithbuilds/episodai/stargazers)
 [![Maintained: Dec 2026](https://img.shields.io/badge/maintained-Dec_2026-blue.svg)](https://github.com/lalithbuilds/episodai/commits)
-[![TensorBlock: listed](https://img.shields.io/badge/TensorBlock-listed-6C47FF.svg)](https://tensorblock.co/mcp/servers/github-lalithbuilds-episoda-alpha-mcp-f0c9d880)
+[![Official MCP Registry: EpisodAI](https://img.shields.io/badge/MCP%20Registry-EpisodAI-4C72B0.svg)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.lalithbuilds%2Fepisodai/versions/latest)
 [![Glama: listed](https://img.shields.io/badge/Glama-listed-0EA5A5.svg)](https://glama.ai/mcp/servers/lalithbuilds/episodai)
 
 ## ⚡ Headline
@@ -213,7 +213,7 @@ episodai serve --port 8000
 
 ## What's new in 2.1.1
 
-- Corrected the benchmark reproduce command (`engram-alpha-mcp.git` → `episodai.git` — the old URL 404'd)
+- Corrected the benchmark reproduction command to clone the canonical EpisodAI repository.
 - Corrected the LongMemEval latency in BENCHMARKS.md (`0.176s` → `11.71s`, matching the committed results JSON)
 - Corrected the database path in the README architecture diagram (`engram.sqlite` → `engram_v3.db`)
 - Populated the `[all]` optional dependency in `pyproject.toml` (previously empty)
