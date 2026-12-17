@@ -9,6 +9,8 @@
 [![Maintained: Dec 2026](https://img.shields.io/badge/maintained-Dec_2026-blue.svg)](https://github.com/lalithbuilds/episodai/commits)
 [![Official MCP Registry: EpisodAI](https://img.shields.io/badge/MCP%20Registry-EpisodAI-4C72B0.svg)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.lalithbuilds%2Fepisodai/versions/latest)
 [![Glama: listed](https://img.shields.io/badge/Glama-listed-0EA5A5.svg)](https://glama.ai/mcp/servers/lalithbuilds/episodai)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lalithbuilds-episodai-7ffaf3b5/badge.svg)](https://www.tensorblock.co/mcp/servers/github-lalithbuilds-episodai-7ffaf3b5)
+
 
 ## ⚡ Headline
 
