@@ -7,6 +7,8 @@
   [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
   [![English Docs](https://img.shields.io/badge/English-README-blue?style=for-the-badge)](README.md)
   [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-brightgreen?style=for-the-badge&logo=python)](https://www.python.org/)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lalithbuilds-episodai-7ffaf3b5/badge.svg)](https://www.tensorblock.co/mcp/servers/github-lalithbuilds-episodai-7ffaf3b5)
+
 </div>
 
 <br>
